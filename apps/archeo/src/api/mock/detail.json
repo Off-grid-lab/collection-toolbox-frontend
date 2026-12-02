@@ -36,28 +36,24 @@
         ],
         "site_type_original": "s\u00eddlisko",
         "size_category": "mal\u00e1",
-        "attachments": [
-            {
-                "name": "Výskumná správa",
-                "available": false
-            },
-            {
-                "name": "Výskumná správa",
-                "available": true,
-                "size": "155 MB",
-                "pages": 24,
-                "link": "https://pdfobject.com/pdf/sample.pdf"
-            }
-        ],
         "pdfs": [
             {
-                "id": 46,
-                "name": "20909_23ns",
-                "file_name": "20909_23ns.pdf",
-                "human_readable_size": "28.79 MB",
+                "id": 101,
+                "name": "Výskumná správa",
+                "file_name": "VS.pdf",
+                "human_readable_size": "12.34 MB",
                 "mime_type": "application\/pdf",
-                "url": "https:\/\/s3.archeomap.sav.sk\/collection-toolbox-assets\/31111\/46\/20909_23ns.pdf?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=YIHY4SILOQJ5955ZM29Z%2F20261102%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261102T093413Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=6877e985e79d4eb8524d94564b6d70cb9bd7ad517cc9d17b6a7d89a1013c87b1",
-                "conversions": []
+                "is_available": false
+            },
+            {
+                "id": 102,
+                "name": "Výskumná správa",
+                "file_name": "VS.pdf",
+                "human_readable_size": "12.34 MB",
+                "mime_type": "application\/pdf",
+                "url": "https://pdfobject.com/pdf/sample.pdf",
+                "conversions": [],
+                "is_available": true
             }
         ],
         "galleries": [

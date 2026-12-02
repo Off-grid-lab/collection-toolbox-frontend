@@ -43,6 +43,17 @@ export type ListMeta = {
   [key: string]: unknown;
 };
 
+export type Attachment = {
+  id: number;
+  name: string;
+  file_name: string;
+  human_readable_size: string;
+  mime_type: string;
+  is_available: boolean;
+  url?: string;
+  conversions?: Record<string, string> | [];
+};
+
 const appendFilterParams = (params: URLSearchParams, filter: Record<string, unknown>) => {
   Object.entries(filter).forEach(([key, values]) => {
     if (!Array.isArray(values)) return;
