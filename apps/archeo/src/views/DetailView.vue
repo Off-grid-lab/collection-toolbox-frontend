@@ -103,7 +103,6 @@
       </DetailSection>
 
       <DetailSection
-        v-if="detail.pdfs?.length"
         :title="$t('detail.sections.documents')"
       >
         <div class="flex flex-col gap-2">
@@ -111,8 +110,8 @@
             v-for="(pdf, i) in detail.pdfs"
             :key="i"
             :name="pdf.name"
-            :available="true"
             :size="pdf.human_readable_size"
+            :available="pdf.is_available"
             @click="openAttachment(pdf)"
           />
         </div>
@@ -159,7 +158,7 @@ import ModalAttachmentRequest from '@/components/Detail/ModalAttachmentRequest.v
 import GalleryCard from '@/components/Detail/GalleryCard.vue';
 
 import { appTitle, detailPanelOpen } from '@/store';
-import { getDetail } from '@/api';
+import { getDetail, type Attachment } from '@/api';
 
 const { t } = useI18n();
 
@@ -238,8 +237,12 @@ onBeforeUnmount(() => {
 
 // Attachments
 const requestAttachmentModalVisible = ref(false);
-const openAttachment = (attachment: { url?: string; }) => {
-  window.open(attachment.url);
+const openAttachment = ({ is_available: isAvailable, url }: Attachment) => {
+  if (isAvailable && url) {
+    window.open(url);
+  } else {
+    requestAttachmentModalVisible.value = true;
+  }
 };
 
 </script>

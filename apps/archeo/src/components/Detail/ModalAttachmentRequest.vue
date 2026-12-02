@@ -2,6 +2,7 @@
   <ModalWindow
     :is-open="true"
     :title="$t('attachmentRequest.title')"
+    @close="emit('close')"
   >
     <div class="flex flex-col items-center gap-4">
       <h2 class="text-heading-3">
@@ -18,7 +19,7 @@
           Akademická 2, 949 21 Nitra
         </p>
         <p>
-          sekretariat@savba.sk
+          {{ email }}
         </p>
         <p>
           +421 37 6943 473
@@ -33,6 +34,7 @@
       <BaseButton
         variant="secondary"
         block
+        @click="emit('close')"
       >
         {{ $t('attachmentRequest.close') }}
       </BaseButton>
@@ -46,6 +48,10 @@ import {
   BaseButton,
 } from '@metafori/components';
 
-const sendEmail = () => { window.open('mailto:sekretariat@savba.sk'); };
+const email = 'sekretariat@savba.sk';
+
+const emit = defineEmits(['close']);
+
+const sendEmail = () => { window.open(`mailto:${email}`); };
 
 </script>
