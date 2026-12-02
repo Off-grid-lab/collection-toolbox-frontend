@@ -172,10 +172,17 @@ const mapContainer = ref<HTMLDivElement | null>(null);
 const toClean = (pts: MapPoint[]): [number, number][] => pts.map((p): [number, number] => [p.longitude, p.latitude]);
 const mapPointsClean = computed(() => toClean(mapPoints));
 
-function calculateDefaultCamera(points: [number, number][]): CameraOptions {
-  const DEFAULT_CENTER: [number, number] = [19.7, 49.2];
-  const DEFAULT_ZOOM = 7;
-  const DEFAULT_SINGLE_POINT_ZOOM = 11;
+const DEFAULT_CENTER: [number, number] = [19.7, 49.2];
+const DEFAULT_ZOOM = 7;
+const DEFAULT_SINGLE_POINT_ZOOM = 11;
+const CENTER_LNG_OFFSET = -0.6;
+
+// Value halfway between the smallest and the largest
+const midpoint = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
+
+// Camera centered on the current points; computed on demand, because points may arrive after mount
+function calculateDefaultCamera(): CameraOptions {
+  const points = mapPointsClean.value;
 
   if (!points.length) return {
     center: DEFAULT_CENTER,
@@ -187,15 +194,15 @@ function calculateDefaultCamera(points: [number, number][]): CameraOptions {
     zoom: DEFAULT_SINGLE_POINT_ZOOM,
   };
 
-  const lng = points.reduce((s, c) => s + c[0], 0) / points.length;
-  const lat = points.reduce((s, c) => s + c[1], 0) / points.length;
+  // Middle of the extremes, so dense clusters don't pull the center towards them
+  const centerLng = midpoint(points.map(([lng]) => lng)) + CENTER_LNG_OFFSET;
+  const centerLat = midpoint(points.map(([, lat]) => lat));
+
   return {
-    center: [lng, lat],
+    center: [centerLng, centerLat],
     zoom: DEFAULT_ZOOM,
   };
 }
-
-const MAP_DEFAULT = calculateDefaultCamera(mapPointsClean.value);
 
 type SelectedPoint = { id: string; localization_degree: 1 | 2 | 3 };
 const selectedPoint = ref<SelectedPoint | null>(null);
@@ -347,8 +354,7 @@ onMounted(() => {
     },
     container: mapContainer.value,
     style: 'mapbox://styles/mapbox/satellite-v9',
-    center: MAP_DEFAULT.center,
-    zoom: MAP_DEFAULT.zoom,
+    ...calculateDefaultCamera(),
     scrollZoom: { around: 'center' },
     attributionControl: false,
   });
@@ -388,6 +394,7 @@ const tileTypeOptions = computed(() => [
 watch(() => mapPoints, () => {
   const source = map?.getSource('points') as mapboxgl.GeoJSONSource | undefined;
   source?.setData(pointsGeoJSON());
+  map?.jumpTo(calculateDefaultCamera());
 }, { deep: true });
 
 watch(tileType, (key) => {
@@ -401,7 +408,7 @@ watch(tileType, (key) => {
 
 const zoomIn = () => map?.zoomIn();
 const zoomOut = () => map?.zoomOut();
-const center = () => map?.flyTo(MAP_DEFAULT);
+const center = () => map?.flyTo(calculateDefaultCamera());
 const copyCoordinates = () => {
   const text = mapPointsClean.value
     .map(([lng, lat]: [number, number]) => `${lat}, ${lng}`)
