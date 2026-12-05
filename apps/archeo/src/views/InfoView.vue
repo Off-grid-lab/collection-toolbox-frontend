@@ -89,7 +89,7 @@
           Kontakt
         </h3>
         <p>
-          Tento projekt sa neustále vyvíja. Ak máte otázky, návrhy na spoluprácu alebo pripomienky k aplikácii, napíšte nám na adresu: <a href="mailto:archeomap@savba.sk">archeomap@savba.sk</a>
+          Tento projekt sa neustále vyvíja. Ak máte otázky, návrhy na spoluprácu alebo pripomienky k aplikácii, napíšte nám na adresu: <a :href="`mailto:${email}`">{{ email }}</a>
         </p>
         <p class="text-neutral-6">
           ©Archeologický ústav SAV, v. v. i.. Všetky práva vyhradené.
@@ -185,7 +185,7 @@
 
         <h4>Pripomienky a návrhy k prevádzke aplikácie.</h4>
         <p>
-          Pripomienky a návrhy môže zasielať iba registrovaný používateľ, ktorý aplikáciu využíva, a to na mailovú adresu: <a href="mailto:archeomap@savba.sk">archeomap@savba.sk</a>
+          Pripomienky a návrhy môže zasielať iba registrovaný používateľ, ktorý aplikáciu využíva, a to na mailovú adresu: <a :href="`mailto:${email}`">{{ email }}</a>
         </p>
         <p>
           Každá pripomienka je skontrolovaná administrátorom. Ak obsahuje relevantné overiteľné informácie, ktoré je možné publikovať, môže byť použitá pri úprave dát na stránke.
@@ -206,7 +206,7 @@
             písomne zaslaním listu na adresu ArÚ SAV s uvedením mena a priezviska zodpovednej osoby ArÚ SAV,
           </li>
           <li>
-            elektronicky zaslaním e-mailu na adresu <a href="mailto:archeomap@savba.sk">archeomap@savba.sk</a>.
+            elektronicky zaslaním e-mailu na adresu <a :href="`mailto:${email}`">{{ email }}</a>.
           </li>
         </ol>
 
@@ -222,6 +222,10 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+const email = 'info.archeomap@savba.sk';
+</script>
 
 <style scoped>
 @reference "../style/main.css";
