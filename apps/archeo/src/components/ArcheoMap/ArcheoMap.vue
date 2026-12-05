@@ -221,9 +221,12 @@ function calculateDefaultCamera(): CameraOptions {
     [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
     fitOptions,
   );
+  // Includes bearing and pitch the fit was calculated for, so a rotated/tilted map gets reset
   if (camera) return {
     center: camera.center,
     zoom: camera.zoom,
+    bearing: camera.bearing,
+    pitch: camera.pitch,
   };
 
   // Map not created yet, or padding doesn't fit the container – fall back to default
