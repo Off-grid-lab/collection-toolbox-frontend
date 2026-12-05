@@ -175,12 +175,22 @@ const mapPointsClean = computed(() => toClean(mapPoints));
 const DEFAULT_CENTER: [number, number] = [19.7, 49.2];
 const DEFAULT_ZOOM = 7;
 const DEFAULT_SINGLE_POINT_ZOOM = 11;
-const CENTER_LNG_OFFSET = -0.6;
+const FIT_PADDING_DESKTOP: mapboxgl.PaddingOptions = {
+  top: 30,
+  right: 30,
+  bottom: 30,
+  left: 320,
+};
+const FIT_PADDING_MOBILE: mapboxgl.PaddingOptions = {
+  top: 20,
+  right: 20,
+  bottom: 20,
+  left: 20,
+};
 
-// Value halfway between the smallest and the largest
-const midpoint = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
+const isDesktop = () => window.innerWidth >= 768;
 
-// Camera centered on the current points; computed on demand, because points may arrive after mount
+// Camera fitting all current points into view; computed on demand, because points may arrive after mount
 function calculateDefaultCamera(): CameraOptions {
   const points = mapPointsClean.value;
 
@@ -194,12 +204,31 @@ function calculateDefaultCamera(): CameraOptions {
     zoom: DEFAULT_SINGLE_POINT_ZOOM,
   };
 
-  // Middle of the extremes, so dense clusters don't pull the center towards them
-  const centerLng = midpoint(points.map(([lng]) => lng)) + CENTER_LNG_OFFSET;
-  const centerLat = midpoint(points.map(([, lat]) => lat));
+  const lngs = points.map(([lng]) => lng);
+  const lats = points.map(([, lat]) => lat);
 
+  // Bounding box of the most extreme points, fitted into the map with padding.
+  // Mapbox v3 averages opposite paddings (they only affect zoom), so the asymmetry is applied as a center offset.
+  // (`offset` is read at runtime, but missing in mapbox-gl's CameraOptions type)
+  const padding = isDesktop() ? FIT_PADDING_DESKTOP : FIT_PADDING_MOBILE;
+  const { top = 0, right = 0, bottom = 0, left = 0 } = padding;
+  const fitOptions: CameraOptions & { offset: [number, number] } = {
+    padding,
+    offset: [(left - right) / 2, (top - bottom) / 2],
+    maxZoom: DEFAULT_SINGLE_POINT_ZOOM,
+  };
+  const camera = map?.cameraForBounds(
+    [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+    fitOptions,
+  );
+  if (camera) return {
+    center: camera.center,
+    zoom: camera.zoom,
+  };
+
+  // Map not created yet, or padding doesn't fit the container – fall back to default
   return {
-    center: [centerLng, centerLat],
+    center: DEFAULT_CENTER,
     zoom: DEFAULT_ZOOM,
   };
 }
@@ -358,6 +387,8 @@ onMounted(() => {
     scrollZoom: { around: 'center' },
     attributionControl: false,
   });
+  // Fitting the bounds needs the map (its container size), so it's applied right after creation
+  map.jumpTo(calculateDefaultCamera());
 
   map.on('style.load', addPoints);
   map.on('move', updatePopoverPosition);
