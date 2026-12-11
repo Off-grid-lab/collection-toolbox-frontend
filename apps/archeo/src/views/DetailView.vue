@@ -103,7 +103,7 @@
       </DetailSection>
 
       <DetailSection
-        v-if="detail.pdfs.length"
+        v-if="detail.pdfs?.length"
         :title="$t('detail.sections.documents')"
       >
         <div class="flex flex-col gap-2">
