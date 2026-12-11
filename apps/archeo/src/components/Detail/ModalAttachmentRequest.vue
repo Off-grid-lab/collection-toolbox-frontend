@@ -16,13 +16,7 @@
           Archeologický ústav SAV, v. v. i.
         </p>
         <p>
-          Akademická 2, 949 21 Nitra
-        </p>
-        <p>
-          {{ email }}
-        </p>
-        <p>
-          +421 37 6943 473
+          {{ emailAddress }}
         </p>
       </div>
       <BaseButton
@@ -47,11 +41,10 @@ import {
   ModalWindow,
   BaseButton,
 } from '@metafori/components';
-
-const email = 'sekretariat@savba.sk';
+import { emailAddress } from '@/misc/constants';
 
 const emit = defineEmits(['close']);
 
-const sendEmail = () => { window.open(`mailto:${email}`); };
+const sendEmail = () => { window.open(`mailto:${emailAddress}`); };
 
 </script>
