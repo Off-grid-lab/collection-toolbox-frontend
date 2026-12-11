@@ -51,7 +51,7 @@
                 "file_name": "VS.pdf",
                 "human_readable_size": "12.34 MB",
                 "mime_type": "application\/pdf",
-                "url": "https://pdfobject.com/pdf/sample.pdf",
+                "url": "/mock/sample.pdf",
                 "conversions": [],
                 "is_available": true
             }
