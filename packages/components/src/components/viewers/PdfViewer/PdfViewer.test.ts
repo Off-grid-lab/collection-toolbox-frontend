@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import PdfViewer from './PdfViewer.vue';
+import { loadPdfjs } from './loadPdfjs';
 
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
 
@@ -82,6 +83,9 @@ describe('PdfViewer', () => {
       disconnect() {}
     });
   });
+
+  // PDF.js is imported on demand; warm the module so the first test isn't racing it.
+  beforeAll(() => loadPdfjs());
 
   afterEach(() => {
     wrapper?.unmount();

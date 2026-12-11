@@ -1,6 +1,6 @@
-import { PDFDataRangeTransport } from 'pdfjs-dist';
 import type { DocumentInitParameters } from 'pdfjs-dist/types/src/display/api';
 import type { RefreshUrlHandler } from '../useMediaRefresh';
+import { loadPdfjs } from './loadPdfjs';
 
 interface PdfTransportOptions {
   url: string;
@@ -105,6 +105,9 @@ export async function createPdfTransport(options: PdfTransportOptions): Promise<
       dispose();
       return { data: initialData };
     }
+
+    const { PDFDataRangeTransport } = await loadPdfjs();
+    signal.throwIfAborted();
 
     class RefreshablePdfTransport extends PDFDataRangeTransport {
       override requestDataRange(begin: number, end: number) {

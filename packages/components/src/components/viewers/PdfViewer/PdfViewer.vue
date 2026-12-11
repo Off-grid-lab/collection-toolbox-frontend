@@ -94,8 +94,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { getDocument, GlobalWorkerOptions, type PDFDocumentLoadingTask, type PDFDocumentProxy } from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
 import InputSelect, { type SelectOption } from '../../atoms/InputSelect';
 import { useZoom } from './useZoom';
 import { useViewerViewportInteraction } from '../useViewerViewportInteraction';
@@ -104,6 +103,7 @@ import PdfCanvas from './PdfCanvas.vue';
 import PdfThumbnailStrip from './PdfThumbnailStrip.vue';
 import MediaViewerFrame from '../MediaViewerFrame.vue';
 import { createPdfTransport } from './createPdfTransport';
+import { loadPdfjs } from './loadPdfjs';
 import type { ViewerDetail } from '../media';
 import { isCancellationOrDestroyedError } from './pdfErrors';
 
@@ -129,7 +129,6 @@ const {
 } = defineProps<PdfViewerProps>();
 const { t } = useI18n();
 
-GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 const rangeChunkSize = 5 * 1024 * 1024;
 
 const selectedSourceUrl = ref('');
@@ -264,6 +263,7 @@ async function loadDocument(url: string, resetPage = false) {
         try { await task?.destroy(); } catch { /* Ignore disposal errors. */ }
       },
     });
+    const { getDocument } = await loadPdfjs();
     if (version !== loadVersion || controller.signal.aborted) return;
     loadingTask = getDocument({ ...source, rangeChunkSize, disableRange: false, disableStream: true, disableAutoFetch: true });
     const loadedDoc = await loadingTask.promise;
