@@ -13,6 +13,8 @@ import ForgotPassword from '@/views/ForgotPassword.vue';
 import ResetPassword from '@/views/ResetPassword.vue';
 import Error404View from '@/views/Error404View.vue';
 
+const DetailPdfView = () => import('@/views/DetailPdfView.vue');
+
 const routes = [
   {
     name: 'Explore',
@@ -34,6 +36,12 @@ const routes = [
         path: 'gallery',
         name: 'DetailGallery',
         component: DetailGalleryView,
+      },
+      {
+        path: 'attachments/:attachmentId',
+        name: 'DetailPdf',
+        component: DetailPdfView,
+        props: true,
       },
     ],
   },
