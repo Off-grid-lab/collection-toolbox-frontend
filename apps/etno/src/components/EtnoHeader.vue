@@ -1,6 +1,6 @@
 <template>
   <AppHeader
-    grid-classes="grid-cols-[1fr_180px_1fr] lg:grid-cols-[1fr_600px_1fr]"
+    grid-classes="grid-cols-[auto_160px_auto] md:grid-cols-[1fr_200px_1fr] lg:grid-cols-[1fr_600px_1fr]"
   >
     <template #left>
       <RouterLink to="/">
