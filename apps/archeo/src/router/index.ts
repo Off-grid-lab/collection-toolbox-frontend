@@ -82,12 +82,25 @@ const routes = [
   },
 ];
 
+// Explore scroll offset retained independently of history, so any return to Explore restores it
+let exploreScrollTop: number | null = null;
+
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.name === 'Explore' && from.name !== 'Explore' && exploreScrollTop !== null) {
+      return { top: exploreScrollTop };
+    }
     return { top: 0 };
   },
+});
+
+router.beforeEach((to, from) => {
+  if (from.name === 'Explore' && to.name !== 'Explore') {
+    exploreScrollTop = window.scrollY;
+  }
 });
 
 export default router;

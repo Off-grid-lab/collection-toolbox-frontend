@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, onActivated, watch } from 'vue';
 import ArcheoMap, { type MapPoint } from '@/components/ArcheoMap/ArcheoMap.vue';
 import ActivityList from '@/components/ActivityList/ActivityList.vue';
 import FilterWidget from '@/components/Filter/FilterWidget.vue';
@@ -47,6 +47,8 @@ import FilterWidget from '@/components/Filter/FilterWidget.vue';
 import { getMapPoints, getList, getAggregations, type ListMeta } from '@/api';
 import { filterOpen, filterWidgetWidth, filterValues } from '@/store';
 import { type AggregationOption } from '@/misc/filterTypes';
+
+defineOptions({ name: 'ExploreView' });
 
 const isLoadingItems = ref(true);
 
@@ -60,11 +62,20 @@ const orderBy = ref('municipality');
 const orderAsc = ref(true);
 const page = ref(1);
 
+// Map points are loaded once; a failed load is retried when the cached view is re-activated
+let mapPointsLoaded = false;
+let mapPointsLoading = false;
+
 const loadMapPoints = async () => {
+  if (mapPointsLoaded || mapPointsLoading) return;
+  mapPointsLoading = true;
   try {
     mapPoints.value = await getMapPoints();
+    mapPointsLoaded = true;
   } catch {
     mapPoints.value = [];
+  } finally {
+    mapPointsLoading = false;
   }
 };
 
@@ -107,6 +118,10 @@ onMounted(() => {
   loadMapPoints();
   loadItems();
   loadAggregations();
+});
+
+onActivated(() => {
+  loadMapPoints();
 });
 
 watch([orderBy, orderAsc], () => {
