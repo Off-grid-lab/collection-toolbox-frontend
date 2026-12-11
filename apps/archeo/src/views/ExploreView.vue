@@ -48,6 +48,8 @@ import { getMapPoints, getList, getAggregations, type ListMeta } from '@/api';
 import { filterOpen, filterWidgetWidth, filterValues } from '@/store';
 import { type AggregationOption } from '@/misc/filterTypes';
 
+defineOptions({ name: 'ExploreView' });
+
 const isLoadingItems = ref(true);
 
 const mapPoints = ref<MapPoint[]>([]);

@@ -1,7 +1,14 @@
 <template>
   <div class="flex flex-col min-h-screen">
     <ArcheoHeader />
-    <router-view class="flex-1" />
+    <router-view v-slot="{ Component }">
+      <keep-alive include="ExploreView">
+        <component
+          :is="Component"
+          class="flex-1"
+        />
+      </keep-alive>
+    </router-view>
     <ArcheoFooter />
   </div>
   <ModalIntro />
