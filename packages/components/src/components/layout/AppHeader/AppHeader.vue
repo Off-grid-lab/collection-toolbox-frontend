@@ -6,7 +6,7 @@
     <div class="flex items-center gap-3">
       <slot name="left" />
     </div>
-    <div class="flex items-center justify-center gap-3">
+    <div class="flex items-center justify-center gap-3 min-w-0">
       <slot name="center" />
     </div>
     <div class="flex items-center justify-end gap-3">
@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 const {
-  gridClasses = 'grid-cols-[1fr_150px_1fr]',
+  gridClasses = 'grid-cols-[auto_auto_auto]',
 } = defineProps<{
   gridClasses?: string
 }>();

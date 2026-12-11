@@ -1,5 +1,7 @@
 <template>
-  <AppHeader>
+  <AppHeader
+    grid-classes="grid-cols-[auto_auto_auto] lg:grid-cols-[330px_1fr_330px]"
+  >
     <template #left>
       <BaseButton
         v-if="isExplore"
@@ -23,7 +25,7 @@
     </template>
 
     <template #center>
-      <span class="font-bold">
+      <span class="font-bold truncate">
         {{ appTitle ?? $t('appName') }}
       </span>
     </template>
