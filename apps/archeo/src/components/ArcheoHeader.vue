@@ -17,7 +17,7 @@
         v-if="!isExplore"
         variant="secondary"
         size="small"
-        @click="$router.push({ name: 'Explore' })"
+        @click="backToExplore"
       >
         <BaseIcon icon="arrowLeft" />
         <span class="hidden md:block">{{ $t('header.backToExplore') }}</span>
@@ -114,6 +114,15 @@ const router = useRouter();
 
 const isExplore = computed(() => route.name === 'Explore');
 const isDetail = computed(() => route.name?.toString().includes('Detail'));
+
+const backToExplore = () => {
+  const back = window.history.state?.back as string | null | undefined;
+  if (back && router.resolve(back).name === 'Explore') {
+    router.back();
+  } else {
+    router.push({ name: 'Explore' });
+  }
+};
 
 const tryLogout = async () => {
   const response = await logout();
