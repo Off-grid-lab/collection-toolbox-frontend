@@ -103,6 +103,7 @@
       </DetailSection>
 
       <DetailSection
+        v-if="detail.pdfs.length"
         :title="$t('detail.sections.documents')"
       >
         <div class="flex flex-col gap-2">
@@ -185,7 +186,7 @@ const tables = computed(() => [
     items: [
       {
         label: t('detail.table.activityNumber'),
-        value: t('detail.activityNumber', { id: detail.value.id }),
+        value: t('detail.activityNumber', { id: detail.value.activity_number }),
       },
       { label: t('detail.table.cvs'), value: detail.value.cvs_number },
       { label: t('detail.table.registrationYear'), value: detail.value.registration_year },
