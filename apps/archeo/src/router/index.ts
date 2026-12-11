@@ -5,7 +5,6 @@ import ExploreView from '@/views/ExploreView.vue';
 import DetailView from '@/views/DetailView.vue';
 import DetailMapView from '@/views/DetailMapView.vue';
 import DetailGalleryView from '@/views/DetailGalleryView.vue';
-import DetailPdfView from '@/views/DetailPdfView.vue';
 import InfoView from '@/views/InfoView.vue';
 import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
@@ -13,6 +12,8 @@ import SetupAccountView from '@/views/SetupAccountView.vue';
 import ForgotPassword from '@/views/ForgotPassword.vue';
 import ResetPassword from '@/views/ResetPassword.vue';
 import Error404View from '@/views/Error404View.vue';
+
+const DetailPdfView = () => import('@/views/DetailPdfView.vue');
 
 const routes = [
   {
