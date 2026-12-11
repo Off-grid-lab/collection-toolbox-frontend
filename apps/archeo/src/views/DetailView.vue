@@ -144,6 +144,7 @@ import {
   watch,
 } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 
 import {
   BaseButton,
@@ -161,6 +162,7 @@ import { appTitle, detailPanelOpen } from '@/store';
 import { getDetail, type Attachment } from '@/api';
 
 const { t } = useI18n();
+const router = useRouter();
 
 const {
   id,
@@ -237,9 +239,9 @@ onBeforeUnmount(() => {
 
 // Attachments
 const requestAttachmentModalVisible = ref(false);
-const openAttachment = ({ is_available: isAvailable, url }: Attachment) => {
+const openAttachment = ({ id: attachmentId, is_available: isAvailable, url }: Attachment) => {
   if (isAvailable && url) {
-    window.open(url);
+    router.push({ name: 'DetailPdf', params: { attachmentId } });
   } else {
     requestAttachmentModalVisible.value = true;
   }

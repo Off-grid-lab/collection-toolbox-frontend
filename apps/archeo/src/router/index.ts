@@ -5,6 +5,7 @@ import ExploreView from '@/views/ExploreView.vue';
 import DetailView from '@/views/DetailView.vue';
 import DetailMapView from '@/views/DetailMapView.vue';
 import DetailGalleryView from '@/views/DetailGalleryView.vue';
+import DetailPdfView from '@/views/DetailPdfView.vue';
 import InfoView from '@/views/InfoView.vue';
 import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
@@ -34,6 +35,12 @@ const routes = [
         path: 'gallery',
         name: 'DetailGallery',
         component: DetailGalleryView,
+      },
+      {
+        path: 'attachments/:attachmentId',
+        name: 'DetailPdf',
+        component: DetailPdfView,
+        props: true,
       },
     ],
   },
