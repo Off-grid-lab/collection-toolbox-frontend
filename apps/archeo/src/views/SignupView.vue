@@ -8,12 +8,16 @@
         <template #email>
           <a
             class="underline"
-            href="mailto:info.archeomap@savba.sk"
+            :href="`mailto:${emailAddress}`"
           >
-            info.archeomap@savba.sk
+            {{ emailAddress }}
           </a>
         </template>
       </i18n-t>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { emailAddress } from '@/misc/constants';
+</script>
