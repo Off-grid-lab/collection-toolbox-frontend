@@ -29,7 +29,7 @@ export const AllIcons: Story = {
     components: { BaseIcon },
     setup() { return { icons }; },
     template: `
-      <div class="flex gap-4">
+      <div class="flex gap-4 flex-wrap">
         <BaseIcon
           v-for="icon in Object.keys(icons)"
           :key="icon"
