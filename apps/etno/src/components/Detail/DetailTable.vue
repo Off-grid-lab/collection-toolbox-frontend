@@ -27,6 +27,20 @@
             >
               {{ formatText(item.text) }}
             </button>
+            <a
+              v-else-if="isLink(item.text)"
+              :href="item.text.trim()"
+              class="text-primary-500 hover:underline break-all"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ item.text }}
+              <BaseIcon
+                icon="arrowUpRight"
+                :size="16"
+                class="inline-block"
+              />
+            </a>
             <template v-else>
               {{ formatText(item.text) }}
             </template>
@@ -44,6 +58,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { BaseIcon } from '@metafori/components';
 
 const { t } = useI18n();
 
@@ -80,6 +95,13 @@ const resolvedValues = (row: Row) => {
 };
 
 const filteredRows = computed(() => rows.filter((row) => resolvedValues(row).length));
+
+const isLink = (text: string | number | boolean): text is string => {
+  if (typeof text !== 'string') {
+    return false;
+  }
+  return /^https?:\/\/\S+$/i.test(text.trim());
+};
 
 const formatText = (text: string | number | boolean) => {
   if (typeof text === 'string' || typeof text === 'number') {
