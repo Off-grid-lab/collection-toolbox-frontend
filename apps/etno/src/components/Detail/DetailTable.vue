@@ -29,7 +29,7 @@
             </button>
             <a
               v-else-if="isLink(item.text)"
-              :href="item.text"
+              :href="item.text.trim()"
               class="text-primary-500 hover:underline break-all"
               target="_blank"
               rel="noopener noreferrer"

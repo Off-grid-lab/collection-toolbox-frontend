@@ -265,7 +265,7 @@ const basicInfo = computed(() => [
   {
     label: t('detail.table.doi'),
     value: {
-      text: detail.doi,
+      text: doiUrl.value,
     },
   },
   {
@@ -402,7 +402,16 @@ const tableAdministrative = computed(() => ({
   ],
 }));
 
-const doiUrl = computed(() => detail.doi ? `https://doi.org/${detail.doi}` : null);
+const doiUrl = computed(() => {
+  const doi = detail.doi?.trim();
+  if (!doi) {
+    return null;
+  }
+  if (/^https?:\/\//i.test(doi)) {
+    return doi;
+  }
+  return `https://doi.org/${doi}`;
+});
 const citationText = computed(() => `${detail.how_to_cite ?? ''} ${doiUrl.value ?? ''}`.trim());
 
 const copyCitation = () => {
