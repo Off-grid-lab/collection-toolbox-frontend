@@ -45,13 +45,16 @@
         >
           <template #default="{ item }">
             <ArtworkCard
-              :image="item.image"
-              :image-width="item.imageWidth"
-              :image-height="item.imageHeight"
-              :title="item.title"
-              :author="item.author"
-              :year="item.year"
-              :to="{ name: 'ArtworkDetail', params: { id: item.id } }"
+              :thumbnail="item.thumbnail?.src"
+              :thumbnail-width="item.thumbnail?.width"
+              :thumbnail-height="item.thumbnail?.height"
+              :title="item.attributes.title"
+              author="Test"
+              :date="item.attributes.creation_date"
+              :to="{
+                name: 'ArtworkDetail',
+                params: { id: item.attributes.slug },
+              }"
             />
           </template>
         </MasonryWall>
@@ -60,7 +63,7 @@
             {{ t('explore.shownCount', { shown: items.length, total }) }}
           </div>
           <BaseButton
-            v-if="items.length < total"
+            v-if="showLoadMore"
             variant="secondary"
             :disabled="isLoadingMore"
             @click="loadMore"
@@ -85,7 +88,11 @@ import {
   ErrorState,
 } from '@metafori/components';
 
-import { type Artwork, type ArtworkListResponse } from '../../../types/artwork';
+import {
+  type Artwork,
+  type ArtworkListResponse,
+  type ArtworkListResponseMeta,
+} from '../../../types/artwork';
 
 const {
   getList,
@@ -98,20 +105,32 @@ const {
 const { t } = useI18n();
 
 // Items
-const orderBy = ref('age');
+const orderBy = ref('id');
 
 const orderbyOptions = computed(() => [
-  { label: t('explore.orderByOptions.newest'), value: 'age' },
-  { label: t('explore.orderByOptions.oldest'), value: '-age' },
+  { label: t('explore.orderByOptions.newest'), value: '-creation_date' },
+  { label: t('explore.orderByOptions.oldest'), value: 'creation_date' },
   { label: t('explore.orderByOptions.id'), value: 'id' },
+  { label: t('explore.orderByOptions.title'), value: 'title' },
+  { label: t('explore.orderByOptions.titleDescending'), value: '-title' },
 ]);
 
 const items = ref<Artwork[]>([]);
-const total = ref(0);
-const page = ref(1);
-const error = ref(false);
-const artworkCountReadable = computed(() => t('artwork.count', { count: total.value }, total.value));
+const meta = ref<ArtworkListResponseMeta | null>(null);
 
+const total = computed(() => meta.value?.total ?? 0);
+const currentPage = computed(() => meta.value?.current_page ?? 1);
+const error = ref(false);
+const artworkCountReadable = computed(() => {
+  if (!total.value) {
+    return '';
+  }
+  return t('artwork.count', { count: total.value }, total.value);
+});
+
+const showLoadMore = computed(
+  () => meta.value?.current_page !== meta.value?.last_page,
+);
 const isLoadingItems = ref(false);
 const isLoadingMore = ref(false);
 
@@ -119,7 +138,6 @@ let requestId = 0;
 
 const loadItems = async () => {
   const currentRequestId = ++requestId;
-  page.value = 1;
   error.value = false;
   isLoadingItems.value = true;
   // A new first page supersedes any in-flight load more request
@@ -130,7 +148,7 @@ const loadItems = async () => {
       return;
     }
     items.value = result.data;
-    total.value = result.meta.total;
+    meta.value = result.meta;
   } catch {
     if (currentRequestId !== requestId) {
       return;
@@ -148,15 +166,15 @@ const loadMore = async () => {
     return;
   }
   const currentRequestId = ++requestId;
-  const nextPage = page.value + 1;
+  const nextPage = currentPage.value + 1;
   isLoadingMore.value = true;
   try {
     const result = await getList(orderBy.value, nextPage);
     if (currentRequestId !== requestId) {
       return;
     }
-    page.value = nextPage;
     items.value = [...items.value, ...result.data];
+    meta.value = result.meta;
   } catch {
     if (currentRequestId !== requestId) {
       return;

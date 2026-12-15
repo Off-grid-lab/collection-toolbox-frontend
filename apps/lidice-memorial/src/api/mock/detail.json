@@ -1,34 +1,163 @@
 {
-    "id": 30,
-    "title": "Chlapec s hračkou",
-    "author": "Alvarez Carlos H.",
-
-    "dating": "60. léta 20. stol.",
-    "dimensions": {
-        "width": "56.5cm",
-        "height": "42.5cm"
+    "data": {
+        "id": "1",
+        "type": "artworks",
+        "attributes": {
+            "identifier": "ART-9973",
+            "slug": "ART-9973",
+            "title": "Atque molestiae cumque laboriosam.",
+            "description": null,
+            "dating": null,
+            "creation_date": {
+                "is_range": true,
+                "start": {
+                    "date": "2000-01-01",
+                    "precision": "year"
+                },
+                "end": {
+                    "date": "2003-01-01",
+                    "precision": "year"
+                }
+            },
+            "work_types": [
+                [
+                    {
+                        "value": "applied-art",
+                        "label": "u\u017eit\u00e9 um\u011bn\u00ed"
+                    },
+                    {
+                        "value": "sculpture",
+                        "label": "plastika"
+                    }
+                ]
+            ],
+            "object_types": [],
+            "mediums": [
+                [
+                    {
+                        "value": "plastic",
+                        "label": "plast"
+                    },
+                    {
+                        "value": "plastic_pvc",
+                        "label": "pvc"
+                    }
+                ],
+                [
+                    {
+                        "value": "tin",
+                        "label": "cín"
+                    }
+                ]
+            ],
+            "techniques": [
+                [
+                    {
+                        "value": "etching",
+                        "label": "lept"
+                    }
+                ]
+            ],
+            "acquisition_method": {
+                "value": "donation",
+                "label": "dar"
+            },
+            "acquisition_date": {
+                "is_range": false,
+                "start": {
+                    "date": "2020-01-01",
+                    "precision": "year"
+                },
+                "end": null
+            },
+            "measurements": [
+                {
+                    "type": {
+                        "value": "height",
+                        "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                    },
+                    "value": 155.6,
+                    "unit": {
+                        "value": "cm",
+                        "label": "cm"
+                    }
+                },
+                {
+                    "type": {
+                        "value": "width",
+                        "label": "\u0161\u00ed\u0159ka"
+                    },
+                    "value": 154.3,
+                    "unit": {
+                        "value": "cm",
+                        "label": "cm"
+                    }
+                }
+            ]
+        },
+        "relationships": {
+            "authors": {
+                "data": [
+                    {
+                        "id": "11",
+                        "type": "artwork_authors"
+                    }
+                ]
+            },
+            "collections": {
+                "data": [
+                    {
+                        "id": "1",
+                        "type": "collections"
+                    },
+                    {
+                        "id": "2",
+                        "type": "collections"
+                    },
+                    {
+                        "id": "3",
+                        "type": "collections"
+                    }
+                ]
+            }
+        }
     },
-    "artistic_types": [
-        "grafika",
-        "voľná"
-    ],
-    "material": "lepenka",
-    "technique": "tempera",
-    "acquisition": {
-        "method": "dar",
-        "year": "1967"
-    },
-    "location_origin": "Lidice galerie",
-    "inventory_number": "VU0098/LO",
-    "copyright": "Copyright © Památník Lidice/Lidice Memorial",
-    "collections": [
+    "included": [
         {
-            "id": 1,
-            "name": "Názov kolekcie",
-            "about": "Preskúmajte 16 majstrovských diel zo slovenských výtvarných zbierok. Sledujte detaily, výrazy a príbehy postáv — a objavujte diela v nových súvislostiach.",
-            "thumbnail": "https://picsum.photos/id/91/800/533",
-            "date": "2024-03-01",
-            "artwork_count": 1267
+            "id": "11",
+            "type": "artwork_authors",
+            "attributes": {
+                "label": "Mr. Keeley Strosin"
+            },
+            "relationships": {
+                "person": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "id": "1",
+            "type": "collections",
+            "attributes": {
+                "title": "quia deserunt",
+                "artworks_count": 5
+            }
+        },
+        {
+            "id": "2",
+            "type": "collections",
+            "attributes": {
+                "title": "eius aut",
+                "artworks_count": 4
+            }
+        },
+        {
+            "id": "3",
+            "type": "collections",
+            "attributes": {
+                "title": "libero vero",
+                "artworks_count": 6
+            }
         }
     ]
 }

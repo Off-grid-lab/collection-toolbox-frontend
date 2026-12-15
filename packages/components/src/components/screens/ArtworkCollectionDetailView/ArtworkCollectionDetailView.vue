@@ -20,30 +20,25 @@
         <BreadcrumbList
           :items="[
             { label: t('collectionDetail.breadcrumbCollections'), to: { name: 'CollectionList' } },
-            { label: detail.name },
+            { label: detail.title },
           ]"
           class="mb-6 lg:mb-10"
         />
-        <ArtworkCollectionThumbnail
-          :src="detail.thumbnail"
-          :title="detail.name"
-          class="w-full h-[240px] lg:h-[580px] mb-6 lg:mb-10"
-        />
         <h1 class="text-display-3 mb-6">
-          {{ detail.name }}
+          {{ detail.title }}
         </h1>
         <p class="text-lg mb-6">
           {{ detail.summary }}
         </p>
         <ArtworkCollectionMeta
-          :collection="detail"
+          :attributes="detail"
           class="border-t border-b py-4"
         />
       </div>
     </div>
 
     <div class="container py-16">
-      ( backend provided content )
+      {{ detail.description }}
     </div>
 
     <div class="container pb-8">
@@ -73,13 +68,16 @@
         >
           <template #default="{ item }">
             <ArtworkCard
-              :image="item.image"
-              :image-width="item.imageWidth"
-              :image-height="item.imageHeight"
-              :title="item.title"
-              :author="item.author"
-              :year="item.year"
-              :to="{ name: 'ArtworkDetail', params: { id: item.id } }"
+              :thumbnail="item.thumbnail?.src"
+              :thumbnail-width="item.thumbnail?.width"
+              :thumbnail-height="item.thumbnail?.height"
+              :title="item.attributes.title"
+              author="Test"
+              :date="item.attributes.creation_date"
+              :to="{
+                name: 'ArtworkDetail',
+                params: { id: item.attributes.slug },
+              }"
             />
           </template>
         </MasonryWall>
@@ -110,9 +108,9 @@ import ErrorState from '../../molecules/ErrorState';
 import BaseButton from '../../atoms/BaseButton';
 import BreadcrumbList from '../../navigation/BreadcrumbList';
 import ArtworkCollectionMeta from '../../molecules/ArtworkCollectionMeta';
-import ArtworkCollectionThumbnail from '../../molecules/ArtworkCollectionThumbnail';
 import {
   type Artwork,
+  type ArtworkCollectionAttributes,
   type ArtworkCollectionDetail,
   type ArtworkListResponse,
 } from '../../../types/artwork';
@@ -132,7 +130,7 @@ const { t } = useI18n();
 // Detail
 const isLoading = ref(false);
 const error = ref(false);
-const detail = ref<ArtworkCollectionDetail | null>(null);
+const detail = ref<ArtworkCollectionAttributes | null>(null);
 
 let detailRequestId = 0;
 
@@ -145,7 +143,7 @@ const loadDetail = async () => {
     if (currentRequestId !== detailRequestId) {
       return;
     }
-    detail.value = result;
+    detail.value = result.attributes;
   } catch {
     if (currentRequestId !== detailRequestId) {
       return;

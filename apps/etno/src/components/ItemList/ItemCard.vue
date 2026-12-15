@@ -88,7 +88,7 @@ import { BaseIcon, focusClasses, MediaImage } from '@metafori/components';
 import { getIconForMediaType, getThemeForMediaType } from '@/misc/mediaTypeHelpers';
 import MediaTypeChip from '@/components/MediaTypeChip.vue';
 
-import { formatDatePeriod } from '@metafori/shared';
+import { formatLegacyDatePeriod } from '@metafori/shared';
 import { toNameReadable } from '@/misc/toNameReadable';
 
 const {
@@ -103,7 +103,7 @@ const { translateEnum } = useTranslateEnum();
 const authorsReadable = computed(() => toNameReadable(item.authors));
 const researchersReadable = computed(() => toNameReadable(item.researchers));
 const originatorsReadable = computed(() => toNameReadable(item.originators));
-const timePeriod = computed(() => formatDatePeriod(item.time_period));
+const timePeriod = computed(() => formatLegacyDatePeriod(item.time_period));
 const icon = computed(() => getIconForMediaType(item.media_type));
 const theme = computed(() => getThemeForMediaType(item.media_type));
 </script>

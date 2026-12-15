@@ -1,50 +1,45 @@
 <template>
   <ul class="flex flex-wrap items-center gap-y-1 gap-x-4 text-label text-text-tertiary">
     <li
-      v-if="collection.category"
-      class="flex gap-1 items-center"
-    >
-      {{ collection.category }}
-    </li>
-    <li
-      v-if="collection.date"
+      v-if="attributes.published_at"
       class="flex gap-1 items-center"
     >
       <BaseIcon icon="calendar" />
-      {{ collection.date }}
+      {{ formatDateSingle(attributes.published_at, 'day') }}
+    </li>
+    <li
+      v-if="attributes.author"
+      class="flex gap-1 items-center"
+    >
+      <BaseIcon icon="user" />
+      {{ attributes.author }}
     </li>
     <li
       class="flex gap-1 items-center"
     >
       <BaseIcon icon="image" />
-      {{ t('artwork.count', { count: collection.artwork_count }, collection.artwork_count) }}
+      {{ t('artwork.count', { count: attributes.artworks_count }, attributes.artworks_count) }}
     </li>
-    <li
-      v-if="collection.author"
-      class="flex gap-1 items-center"
-    >
-      <BaseIcon icon="user" />
-      {{ collection.author }}
-    </li>
-    <li
-      v-if="collection.datespan"
+    <!-- li
+      v-if="attributes.datespan"
       class="flex gap-1 items-center"
     >
       <BaseIcon icon="arrowsHorizontal" />
-      {{ collection.datespan }}
-    </li>
+      {{ formatDatePeriod(attributes.datespan) }}
+    </li -->
   </ul>
 </template>
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
 import BaseIcon from '../../atoms/BaseIcon';
-import { type ArtworkCollection } from '../../../types/artwork';
+import { type ArtworkCollectionAttributes } from '../../../types/artwork';
+import { formatDateSingle } from '@metafori/shared';
 
 const {
-  collection,
+  attributes,
 } = defineProps<{
-  collection: ArtworkCollection
+  attributes: ArtworkCollectionAttributes
 }>();
 
 const { t } = useI18n();
