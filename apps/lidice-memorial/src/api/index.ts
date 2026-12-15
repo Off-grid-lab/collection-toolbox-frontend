@@ -1,10 +1,10 @@
 import axios from 'axios';
 import type {
   Artwork,
-  ArtworkCollection,
   ArtworkCollectionDetail,
+  ArtworkCollectionDetailResponse,
   ArtworkCollectionListResponse,
-  ArtworkDetail,
+  ArtworkDetailResponse,
   ArtworkListResponse,
 } from '@metafori/components';
 import mockIndex from './mock/index.json';
@@ -21,13 +21,21 @@ const api = axios.create({
 
 const PER_PAGE = 12;
 
-const withMockImageDimensions = (artwork: Artwork): Artwork => {
-  const match = artwork.image.match(/\/(\d+)\/(\d+)$/);
-  if (!match) return artwork;
+const paginateMock = (all: Artwork[], page: number): ArtworkListResponse => {
+  const start = (page - 1) * PER_PAGE;
+  const data = all.slice(start, start + PER_PAGE);
+  const lastPage = Math.max(1, Math.ceil(all.length / PER_PAGE));
   return {
-    ...artwork,
-    imageWidth: Number(match[1]),
-    imageHeight: Number(match[2]),
+    data,
+    meta: {
+      current_page: page,
+      from: data.length ? start + 1 : null,
+      last_page: lastPage,
+      path: '',
+      per_page: PER_PAGE,
+      to: data.length ? start + data.length : null,
+      total: all.length,
+    },
   };
 };
 
@@ -36,67 +44,62 @@ const getList = async (
   page: number = 1,
 ): Promise<ArtworkListResponse> => {
   if (USE_MOCK) {
-    const all = (mockIndex.data as Artwork[]).map(withMockImageDimensions);
-    const start = (page - 1) * PER_PAGE;
-    const sliced = all.slice(start, start + PER_PAGE);
-    return {
-      data: sliced,
-      meta: { total: all.length },
-    };
+    return paginateMock(mockIndex.data as Artwork[], page);
   }
-  const { data } = await api.get(`/artworks?sort=${orderBy}&per_page=${PER_PAGE}&page=${page}`);
-  return {
-    data: data.data as Artwork[],
-    meta: {
-      total: data.meta.total as number },
-    };
+
+  const { data } = await api.get<ArtworkListResponse>(
+    `/artworks?sort=${orderBy}&per_page=${PER_PAGE}&page=${page}`,
+  );
+  return data;
 };
 
-const getById = async (id: string): Promise<ArtworkDetail> => {
+const getById = async (id: string): Promise<ArtworkDetailResponse> => {
   if (USE_MOCK) {
-    return mockDetail as ArtworkDetail;
+    return mockDetail as ArtworkDetailResponse;
   }
-  const { data } = await api.get(`/artworks/${id}`);
-  return data.data as ArtworkDetail;
-};
-
-const sortCollections = (
-  collections: ArtworkCollection[],
-  orderBy: string,
-): ArtworkCollection[] => {
-  const desc = orderBy.startsWith('-');
-  const key = (desc ? orderBy.slice(1) : orderBy) as keyof ArtworkCollection;
-  return [...collections].sort((a, b) => {
-    const result = String(a[key] ?? '').localeCompare(String(b[key] ?? ''), 'sk', { numeric: true });
-    return desc ? -result : result;
-  });
+  const { data } = await api.get<ArtworkDetailResponse>(
+    `/artworks/${id}?include=authors,collections`,
+  );
+  return data;
 };
 
 const getCollections = async (
-  orderBy: string = '-date',
+  orderBy: string = 'title',
+  featured: boolean = false,
 ): Promise<ArtworkCollectionListResponse> => {
-  const { highlighted, rest } = mockCollections as ArtworkCollectionListResponse;
-  return {
-    highlighted,
-    rest: sortCollections(rest, orderBy),
-  };
+  if (USE_MOCK) {
+    return mockCollections as ArtworkCollectionListResponse;
+  }
+
+  const baseUrl = featured ? '/collections/featured' : '/collections';
+
+  const { data } = await api.get<ArtworkCollectionListResponse>(
+    `${baseUrl}?sort=${orderBy}`,
+  );
+  return data;
 };
 
-const getCollectionById = async (_id: string): Promise<ArtworkCollectionDetail> => {
-  const detail = mockCollectionDetail;
-  return detail as ArtworkCollectionDetail;
+const getCollectionById = async (id: string): Promise<ArtworkCollectionDetail> => {
+  if (USE_MOCK) {
+    return (mockCollectionDetail as ArtworkCollectionDetailResponse).data;
+  }
+
+  const { data } = await api.get<ArtworkCollectionDetailResponse>(`/collections/${id}`);
+  return data.data;
 };
 
 const getCollectionArtworks = async (
-  _id: string,
+  id: string,
   page: number = 1,
 ): Promise<ArtworkListResponse> => {
-  const all = (mockCollectionDetail.artworks as Artwork[]).map(withMockImageDimensions);
-  const start = (page - 1) * PER_PAGE;
-  return {
-    data: all.slice(start, start + PER_PAGE),
-    meta: { total: all.length },
-  };
+  if (USE_MOCK) {
+    return paginateMock(mockIndex.data as Artwork[], page);
+  }
+
+  const { data } = await api.get<ArtworkListResponse>(
+    `/collections/${id}/artworks?per_page=${PER_PAGE}&page=${page}`,
+  );
+  return data;
 };
 
 export {

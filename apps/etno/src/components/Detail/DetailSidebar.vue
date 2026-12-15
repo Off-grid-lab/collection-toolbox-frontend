@@ -221,7 +221,7 @@ import { InputSelect, BaseButton } from '@metafori/components';
 import DetailSection from './DetailSection.vue';
 import DetailTable from './DetailTable.vue';
 
-import { formatDatePeriod } from '@metafori/shared';
+import { formatLegacyDatePeriod } from '@metafori/shared';
 import { resolveDisplayName } from '@/misc/toNameReadable';
 import { filterValues } from '@/store';
 
@@ -362,13 +362,13 @@ const tableFormal = computed(() => ({
     {
       label: t('detail.table.timeOfRealization'),
       value: {
-        text: formatDatePeriod(detail.time_period),
+        text: formatLegacyDatePeriod(detail.time_period),
       },
     },
     {
       label: t('detail.table.submissionDate'),
       value: {
-        text: formatDatePeriod(detail.submission_date),
+        text: formatLegacyDatePeriod(detail.submission_date),
       },
     },
     {

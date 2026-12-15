@@ -20,16 +20,28 @@ const router = createRouter({
 });
 
 const makeArtwork = (id: number): Artwork => ({
-  id,
-  image: 'https://example.com/image.jpg',
-  title: `Artwork ${id}`,
-  author: 'Pablo Picasso',
-  year: '1937',
+  id: String(id),
+  type: 'artworks',
+  thumbnail: { src: 'https://example.com/image.jpg', width: 900, height: 600 },
+  attributes: {
+    slug: `artwork-${id}`,
+    title: `Artwork ${id}`,
+    creation_date: { is_range: false, start: { date: '1937-01-01', precision: 'year' }, end: null },
+  },
 });
 
-const listResponse = (data: Artwork[], total: number): ArtworkListResponse => ({
+// One item per page beyond the first, so `page * data.length` approximates the loaded count
+const listResponse = (data: Artwork[], total: number, page = 1): ArtworkListResponse => ({
   data,
-  meta: { total },
+  meta: {
+    current_page: page,
+    from: data.length ? 1 : null,
+    last_page: page * data.length >= total ? page : page + 1,
+    path: '',
+    per_page: data.length,
+    to: data.length || null,
+    total,
+  },
 });
 
 const mountView = (getList = vi.fn().mockResolvedValue(listResponse([makeArtwork(1), makeArtwork(2)], 2))) => {
@@ -47,7 +59,7 @@ const findLoadMoreButton = (wrapper: ReturnType<typeof mount>) => wrapper
 describe('ExploreView', () => {
   it('calls getList on mount with the default order and first page', () => {
     const { getList } = mountView();
-    expect(getList).toHaveBeenCalledWith('age', 1);
+    expect(getList).toHaveBeenCalledWith('id', 1);
   });
 
   it('renders one ArtworkCard per returned item', async () => {
@@ -105,7 +117,7 @@ describe('ExploreView', () => {
   it('appends the next page of items when the "load more" button is clicked', async () => {
     const getList = vi.fn()
       .mockResolvedValueOnce(listResponse([makeArtwork(1)], 2))
-      .mockResolvedValueOnce(listResponse([makeArtwork(2)], 2));
+      .mockResolvedValueOnce(listResponse([makeArtwork(2)], 2, 2));
     const { wrapper } = mountView(getList);
     await flushPromises();
 
@@ -115,7 +127,7 @@ describe('ExploreView', () => {
     await flushPromises();
 
     expect(getList).toHaveBeenCalledTimes(2);
-    expect(getList).toHaveBeenLastCalledWith('age', 2);
+    expect(getList).toHaveBeenLastCalledWith('id', 2);
     expect(wrapper.findAllComponents({ name: 'ArtworkCard' })).toHaveLength(2);
   });
 
@@ -124,7 +136,7 @@ describe('ExploreView', () => {
     const getList = vi.fn()
       .mockResolvedValueOnce(listResponse([makeArtwork(1)], 3))
       .mockReturnValueOnce(new Promise((resolve) => { resolveSecond = resolve; }))
-      .mockResolvedValueOnce(listResponse([makeArtwork(3)], 3));
+      .mockResolvedValueOnce(listResponse([makeArtwork(3)], 3, 3));
     const { wrapper } = mountView(getList);
     await flushPromises();
 
@@ -133,13 +145,13 @@ describe('ExploreView', () => {
     await button.trigger('click');
     expect(getList).toHaveBeenCalledTimes(2);
 
-    resolveSecond(listResponse([makeArtwork(2)], 3));
+    resolveSecond(listResponse([makeArtwork(2)], 3, 2));
     await flushPromises();
 
     await findLoadMoreButton(wrapper)!.trigger('click');
     await flushPromises();
 
-    expect(getList).toHaveBeenLastCalledWith('age', 3);
+    expect(getList).toHaveBeenLastCalledWith('id', 3);
     expect(wrapper.findAllComponents({ name: 'ArtworkCard' })).toHaveLength(3);
   });
 

@@ -1,4 +1,4 @@
-import { type DatePeriod } from '@metafori/shared';
+import { type DatePeriodLegacy } from '@metafori/shared';
 
 export type ListItem = Record<string, unknown>
 export type ListMeta = Record<string, unknown>
@@ -55,9 +55,9 @@ export type Detail = {
   license: string | null
   production_methods: string[]
   extents: { value: string; unit: string }[]
-  time_period: DatePeriod | null
-  submission_date: DatePeriod | null
-  publication_date: DatePeriod | null
+  time_period: DatePeriodLegacy | null
+  submission_date: DatePeriodLegacy | null
+  publication_date: DatePeriodLegacy | null
   institution: { id: number; name: string; ror_id: string | null } | null
   project: { id: number; title: string } | null
   locality?: DetailLocalityItem[]

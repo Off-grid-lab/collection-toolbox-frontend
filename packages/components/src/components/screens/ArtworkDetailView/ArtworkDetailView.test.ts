@@ -4,7 +4,7 @@ import {
 import { mount, flushPromises } from '@vue/test-utils';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import ArtworkDetailView from './ArtworkDetailView.vue';
-import { type ArtworkDetail } from '../../../types/artwork';
+import { type ArtworkDetailResponse } from '../../../types/artwork';
 
 vi.mock('vue-i18n', () => ({
   useI18n: () => ({
@@ -19,32 +19,52 @@ const router = createRouter({
   ],
 });
 
-const artworkDetail: ArtworkDetail = {
-  id: 1,
-  title: 'Guernica',
-  author: 'Pablo Picasso',
-  dating: '1937',
-  dimensions: { width: '349.3', height: '776.6' },
-  artistic_types: ['painting'],
-  material: 'Oil',
-  technique: 'Painting',
-  acquisition: { method: 'Gift', year: '1981' },
-  location_origin: 'Madrid',
-  inventory_number: 'INV-001',
-  copyright: 'Public domain',
-  collections: [
+const artworkDetail: ArtworkDetailResponse = {
+  data: {
+    id: '1',
+    type: 'artworks',
+    attributes: {
+      identifier: 'INV-001',
+      slug: 'guernica',
+      title: 'Guernica',
+      description: null,
+      dating: '1937',
+      creation_date: { is_range: false, start: { date: '1937-01-01', precision: 'year' }, end: null },
+      work_types: [[{ value: 'painting', label: 'Painting' }]],
+      object_types: [],
+      mediums: [[{ value: 'oil', label: 'Oil' }]],
+      techniques: [[{ value: 'painting', label: 'Painting' }]],
+      acquisition_method: { value: 'gift', label: 'Gift' },
+      acquisition_date: { is_range: false, start: { date: '1981-01-01', precision: 'year' }, end: null },
+      measurements: [
+        {
+          type: { value: 'height', label: 'Height' },
+          value: 349.3,
+          unit: { value: 'cm', label: 'cm' },
+        },
+      ],
+    },
+    relationships: {
+      authors: { data: [{ id: '13', type: 'artwork_authors' }] },
+      collections: { data: [{ id: '10', type: 'collections' }] },
+    },
+  },
+  included: [
     {
-      id: 10,
-      name: '20th Century Art',
-      about: 'A collection of 20th century artworks.',
-      thumbnail: 'https://example.com/collection.jpg',
-      date: '2020',
-      artwork_count: 42,
+      id: '13',
+      type: 'artwork_authors',
+      attributes: { label: 'Pablo Picasso' },
+      relationships: { person: { data: null } },
+    },
+    {
+      id: '10',
+      type: 'collections',
+      attributes: { title: '20th Century Art', artworks_count: 42 },
     },
   ],
 };
 
-const mountView = (props: { id?: string, getById?: (id: string) => Promise<ArtworkDetail> } = {}) => mount(ArtworkDetailView, {
+const mountView = (props: { id?: string, getById?: (id: string) => Promise<ArtworkDetailResponse> } = {}) => mount(ArtworkDetailView, {
   props: {
     id: '1',
     getById: vi.fn().mockResolvedValue(artworkDetail),
@@ -55,7 +75,7 @@ const mountView = (props: { id?: string, getById?: (id: string) => Promise<Artwo
 
 describe('ArtworkDetailView', () => {
   it('does not render detail content before loading resolves', () => {
-    const wrapper = mountView({ getById: vi.fn(() => new Promise<ArtworkDetail>(() => {})) });
+    const wrapper = mountView({ getById: vi.fn(() => new Promise<ArtworkDetailResponse>(() => {})) });
     expect(wrapper.find('h1').exists()).toBe(false);
   });
 
@@ -77,9 +97,10 @@ describe('ArtworkDetailView', () => {
     await flushPromises();
     const text = wrapper.text();
     expect(text).toContain('1937');
-    expect(text).toContain('349.3 x 776.6');
-    expect(text).toContain('Madrid');
-    expect(text).toContain('INV-001');
+    expect(text).toContain('Height: 349.3 cm');
+    expect(text).toContain('Oil');
+    expect(text).toContain('Gift');
+    expect(text).toContain('1981');
   });
 
   it('renders one ArtworkCollectionCard per collection once loaded', async () => {
@@ -101,10 +122,17 @@ describe('ArtworkDetailView', () => {
   });
 
   it('ignores a stale response when an earlier request resolves after a newer one', async () => {
-    const artworkDetail2: ArtworkDetail = { ...artworkDetail, id: 2, title: 'Las Meninas' };
-    let resolveFirst: (value: ArtworkDetail) => void = () => {};
+    const artworkDetail2: ArtworkDetailResponse = {
+      ...artworkDetail,
+      data: {
+        ...artworkDetail.data,
+        id: '2',
+        attributes: { ...artworkDetail.data.attributes, title: 'Las Meninas' },
+      },
+    };
+    let resolveFirst: (value: ArtworkDetailResponse) => void = () => {};
     const getById = vi.fn()
-      .mockImplementationOnce(() => new Promise<ArtworkDetail>((resolve) => {
+      .mockImplementationOnce(() => new Promise<ArtworkDetailResponse>((resolve) => {
         resolveFirst = resolve;
       }))
       .mockResolvedValueOnce(artworkDetail2);

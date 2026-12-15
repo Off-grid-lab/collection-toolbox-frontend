@@ -31,7 +31,9 @@
     "orderByOptions": {
       "newest": "Newest first",
       "oldest": "Oldest first",
-      "id": "By ID"
+      "id": "By ID",
+      "title": "By title (A–Z)",
+      "titleDescending": "By title (Z–A)"
     },
     "shownCount": "Showing 1-{shown} of {total} artworks.",
     "loadMore": "Show more",
@@ -60,12 +62,14 @@
     "license": "License",
     "partOfCollections": "Part of {count} collection | Part of {count} collections",
     "metadata": {
+      "creationDate": "Creation date",
       "dating": "Dating",
-      "dimensions": "Dimensions",
-      "material": "Material",
-      "technique": "Technique",
+      "measurements": "Dimensions",
+      "workTypes": "Art form",
+      "mediums": "Material",
+      "techniques": "Technique",
       "acquisitionMethod": "Acquisition method",
-      "acquisitionYear": "Acquisition year",
+      "acquisitionDate": "Acquisition date",
       "locationOrigin": "Location / origin",
       "inventoryNumber": "Inventory number"
     },

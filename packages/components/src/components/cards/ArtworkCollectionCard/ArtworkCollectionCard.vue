@@ -7,18 +7,18 @@
     }"
   >
     <ArtworkCollectionThumbnailGrid
-      v-if="collection.thumbnails?.length"
-      :images="collection.thumbnails"
-      :title="collection.name"
+      v-if="images.length > 1"
+      :images="images"
+      :title="collection.title"
       :class="{
         'h-[213px]': layout === 'vertical',
         'md:min-w-[300px] md:w-[300px]': layout === 'horizontal'
       }"
     />
     <ArtworkCollectionThumbnail
-      v-else
-      :src="collection.thumbnail"
-      :title="collection.name"
+      v-else-if="firstImage"
+      :src="firstImage"
+      :title="collection.title"
       :class="{
         'h-[213px]': layout === 'vertical',
         'md:min-w-[300px] md:w-[300px]': layout === 'horizontal'
@@ -26,10 +26,12 @@
     />
     <div class="space-y-2">
       <h3 class="text-heading-3">
-        {{ collection.name }}
+        {{ collection.title }}
       </h3>
-      <ArtworkCollectionMeta :collection="collection" />
-      <p>{{ collection.about }}</p>
+      <ArtworkCollectionMeta
+        :attributes="collection"
+      />
+      <p>{{ collection.description }}</p>
       <BaseButton
         variant="secondary"
         @click="emit('open')"
@@ -41,11 +43,12 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { type ArtworkCollection } from '../../../types/artwork';
 import ArtworkCollectionMeta from '../../molecules/ArtworkCollectionMeta';
 import ArtworkCollectionThumbnail from '../../molecules/ArtworkCollectionThumbnail';
 import ArtworkCollectionThumbnailGrid from '../../molecules/ArtworkCollectionThumbnailGrid';
+import { type ArtworkCollectionAttributes } from '../../../types/artwork';
 
 import {
   BaseButton,
@@ -56,12 +59,15 @@ const {
   layout = 'vertical',
   borderless = false,
 } = defineProps<{
-  collection: ArtworkCollection
+  collection: ArtworkCollectionAttributes
   layout?: 'vertical' | 'horizontal'
   borderless?: boolean
 }>();
 
 const emit = defineEmits(['open']);
+
+const images = computed(() => (collection.images ?? []).map((image) => image.src));
+const firstImage = computed(() => images.value[0]);
 
 const { t } = useI18n();
 </script>
