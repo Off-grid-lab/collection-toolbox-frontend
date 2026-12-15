@@ -3,12 +3,24 @@ import { sk } from 'date-fns/locale';
 
 type DatePrecision = 'day' | 'month' | 'year';
 
-type DatePeriod = {
+type DatePoint = {
+  date: string | null
+  precision: DatePrecision
+}
+
+type DatePeriodLegacy = {
   precision?: DatePrecision | null
   is_range?: boolean
   start: string | null
   end: string | null
 }
+
+type FuzzyDate = {
+  is_range?: boolean
+  start: DatePoint | null
+  end: DatePoint | null
+}
+
 
 const formats = {
   'day': 'd. M. yyyy',
@@ -16,13 +28,41 @@ const formats = {
   'year': 'yyyy',
 };
 
-const formatDateSingle = (date: Date, precision: DatePrecision) => {
-  const formatStr = formats[precision];
-  const output = format(date, formatStr, { locale: sk });
-  return output;
+const formatDateSingle = (date: Date | string | null | undefined, precision: DatePrecision) => {
+  if (!date) {
+    return null;
+  }
+  const parsed = typeof date === 'string' ? parseISO(date) : date;
+  if (!isValid(parsed)) {
+    return null;
+  }
+  return format(parsed, formats[precision], { locale: sk });
 };
 
-const formatDatePeriod = (period: DatePeriod | null) => {
+const formatDatePeriod = (period: FuzzyDate | null) => {
+  if (!period) {
+    return null;
+  }
+  const {
+    is_range: isRange,
+    start,
+    end,
+  } = period;
+
+  const startFormatted = start && formatDateSingle(start.date, start.precision);
+  if (!isRange) {
+    return startFormatted;
+  }
+
+  const endFormatted = end && formatDateSingle(end.date, end.precision);
+  if (!startFormatted && !endFormatted) {
+    return null;
+  }
+
+  return `${startFormatted ?? '?'} - ${endFormatted ?? '?'}`;
+};
+
+const formatLegacyDatePeriod = (period: DatePeriodLegacy | null) => {
   if (!period) {
     return null;
   }
@@ -33,30 +73,33 @@ const formatDatePeriod = (period: DatePeriod | null) => {
     end,
   } = period;
 
-  if (!start || !precision) {
+  if (!precision) {
     return null;
   }
 
-  const startParsed = parseISO(start);
-  if (!isValid(startParsed)) {
+  const startFormatted = formatDateSingle(start, precision);
+  if (!startFormatted) {
     return null;
   }
-  const startFormatted = formatDateSingle(startParsed, precision);
 
   if (isRange && end) {
-    const endParsed = parseISO(end);
-    if (!isValid(endParsed)) {
+    const endFormatted = formatDateSingle(end, precision);
+    if (!endFormatted) {
       return null;
     }
-    const endFormatted = formatDateSingle(endParsed, precision);
     return `${startFormatted} - ${endFormatted}`;
-  } else {
-    return startFormatted;
   }
+
+  return startFormatted;
 };
 
+
 export {
-  type DatePeriod,
+  type DatePrecision,
+  type DatePoint,
+  type FuzzyDate,
+  type DatePeriodLegacy,
   formatDateSingle,
   formatDatePeriod,
+  formatLegacyDatePeriod,
 };

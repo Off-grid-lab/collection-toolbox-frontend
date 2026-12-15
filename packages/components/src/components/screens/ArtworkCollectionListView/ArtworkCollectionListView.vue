@@ -11,9 +11,9 @@
       </div>
       <div class="container flex flex-col gap-10 py-16">
         <ArtworkCollectionCard
-          v-for="collection in collections.highlighted"
+          v-for="collection in itemsFeatured"
           :key="collection.id"
-          :collection="collection"
+          :collection="collection.attributes"
           layout="horizontal"
           borderless
           @open="$router.push({
@@ -46,9 +46,9 @@
         </div>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-10">
           <ArtworkCollectionCard
-            v-for="collection in collections.rest"
+            v-for="collection in items"
             :key="collection.id"
-            :collection="collection"
+            :collection="collection.attributes"
             layout="vertical"
             @open="$router.push({
               name: 'CollectionDetail',
@@ -67,30 +67,41 @@ import { useI18n } from 'vue-i18n';
 import ArtworkCollectionCard from '../../cards/ArtworkCollectionCard';
 import InputSelect from '../../atoms/InputSelect';
 
-import { type ArtworkCollectionListResponse } from '../../../types/artwork';
+import {
+  type ArtworkCollection,
+  type ArtworkCollectionListResponse,
+  type ArtworkListResponseMeta,
+} from '../../../types/artwork';
 
 const {
   getCollections,
 } = defineProps<{
-  getCollections: (orderBy: string) => Promise<ArtworkCollectionListResponse>
+  getCollections: (orderBy: string, featured?: boolean) => Promise<ArtworkCollectionListResponse>
 }>();
 
 const { t } = useI18n();
 
-const orderBy = ref('-date');
+const orderBy = ref('-published_at');
 
 const orderByOptions = computed(() => [
-  { label: t('collectionList.orderByOptions.newest'), value: '-date' },
-  { label: t('collectionList.orderByOptions.oldest'), value: 'date' },
-  { label: t('collectionList.orderByOptions.name'), value: 'name' },
-  { label: t('collectionList.orderByOptions.artworkCount'), value: '-artwork_count' },
+  { label: t('collectionList.orderByOptions.newest'), value: '-published_at' },
+  { label: t('collectionList.orderByOptions.oldest'), value: 'published_at' },
+  { label: t('collectionList.orderByOptions.name'), value: 'title' },
+  { label: t('collectionList.orderByOptions.artworkCount'), value: 'artworks_count' },
 ]);
 
-const collections = ref<ArtworkCollectionListResponse>({ highlighted: [], rest: [] });
+const items = ref<ArtworkCollection[]>([]);
+const itemsFeatured = ref<ArtworkCollection[]>([]);
+const meta = ref<ArtworkListResponseMeta | null>(null);
 
 const loadCollections = async () => {
-  collections.value = await getCollections(orderBy.value);
+  const response = await getCollections(orderBy.value);
+  items.value = response.data;
+  meta.value = response.meta;
+  const responseFeatured = await getCollections(orderBy.value, true);
+  itemsFeatured.value = responseFeatured.data;
 };
+
 
 watch(orderBy, loadCollections);
 loadCollections();
