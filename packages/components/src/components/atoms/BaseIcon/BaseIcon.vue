@@ -50,6 +50,7 @@ import {
   PhArrowCounterClockwise,
   PhCalendarBlank,
   PhArrowsHorizontal,
+  PhKeyReturn,
 } from '@phosphor-icons/vue';
 
 export const icons = {
@@ -94,6 +95,7 @@ export const icons = {
   zoomOut: PhMagnifyingGlassMinus,
   calendar: PhCalendarBlank,
   arrowsHorizontal: PhArrowsHorizontal,
+  keyReturn: PhKeyReturn,
 };
 
 export type IconName = keyof typeof icons;

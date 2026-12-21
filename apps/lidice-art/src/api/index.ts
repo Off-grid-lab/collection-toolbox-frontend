@@ -9,6 +9,7 @@ import type {
   ArtworkFilter,
   ArtworkListResponse,
 } from '@metafori/components';
+import { normalizeString } from '@metafori/shared';
 import mockIndex from './mock/index.json';
 import mockDetail from './mock/detail.json';
 import mockCollections from './mock/collections.json';
@@ -54,9 +55,14 @@ const getList = async (
   orderBy: string = 'id',
   page: number = 1,
   filter: ArtworkFilter = {},
+  query: string = '',
 ): Promise<ArtworkListResponse> => {
   if (USE_MOCK) {
-    return paginateMock(mockArtworks.data, page);
+    const normalizedQuery = normalizeString(query);
+    const artworks = normalizedQuery
+      ? mockArtworks.data.filter(({ attributes }) => normalizeString(attributes.title).includes(normalizedQuery))
+      : mockArtworks.data;
+    return paginateMock(artworks, page);
   }
 
   const params = new URLSearchParams({
@@ -65,6 +71,13 @@ const getList = async (
     page: page.toString(),
   });
   appendFilterParams(params, filter);
+
+  // A non-empty query switches to the full-text search endpoint
+  if (query) {
+    params.append('q', query);
+    const { data } = await api.get<ArtworkListResponse>(`/artworks/search?${params.toString()}`);
+    return data;
+  }
 
   const { data } = await api.get<ArtworkListResponse>(`/artworks?${params.toString()}`);
   return data;

@@ -44,6 +44,7 @@
   },
   "exploreFilter": {
     "searchPlaceholder": "Search the catalogue",
+    "search": "Search",
     "filterResults": "Filter results",
     "appliedFilters": "Applied filters",
     "clearAll": "Clear all filters",

@@ -4,6 +4,8 @@
       v-model="filter"
       :highlight="highlight"
       :aggregations="aggregations"
+      @search="handleSearch"
+      @clear-search="handleClearSearch"
     />
 
     <div class="container pb-8">
@@ -104,12 +106,15 @@ const {
   getAggregations,
   highlight = undefined,
 } = defineProps<{
-  getList: (orderBy: string, page: number, filter: ArtworkFilter) => Promise<ArtworkListResponse>
+  getList: (orderBy: string, page: number, filter: ArtworkFilter, query: string) => Promise<ArtworkListResponse>
   getAggregations: (filter: ArtworkFilter) => Promise<ArtworkAggregations>
   highlight?: 'filter' | 'search' | undefined
 }>();
 
 const { t } = useI18n();
+
+// Search
+const query = ref('');
 
 // Filter
 const filter = ref<ArtworkFilter>({});
@@ -168,7 +173,7 @@ const loadItems = async () => {
   // A new first page supersedes any in-flight load more request
   isLoadingMore.value = false;
   try {
-    const result = await getList(orderBy.value, 1, filter.value);
+    const result = await getList(orderBy.value, 1, filter.value, query.value);
     if (currentRequestId !== requestId) {
       return;
     }
@@ -194,7 +199,7 @@ const loadMore = async () => {
   const nextPage = currentPage.value + 1;
   isLoadingMore.value = true;
   try {
-    const result = await getList(orderBy.value, nextPage, filter.value);
+    const result = await getList(orderBy.value, nextPage, filter.value, query.value);
     if (currentRequestId !== requestId) {
       return;
     }
@@ -210,6 +215,22 @@ const loadMore = async () => {
       isLoadingMore.value = false;
     }
   }
+};
+
+const handleSearch = (value: string) => {
+  if (value === query.value) {
+    return;
+  }
+  query.value = value;
+  loadItems();
+};
+
+const handleClearSearch = () => {
+  if (!query.value) {
+    return;
+  }
+  query.value = '';
+  loadItems();
 };
 
 watch(orderBy, loadItems);

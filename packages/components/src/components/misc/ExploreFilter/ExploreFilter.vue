@@ -10,11 +10,12 @@
     >
       <div class="container">
         <ExploreSearchInput
-          v-model="query"
           class="mb-10"
           :class="{
             'text-primary-500': highlight === 'search',
           }"
+          @search="emit('search', $event)"
+          @clear-search="emit('clearSearch')"
         />
         <BaseButton
           variant="secondary"
@@ -105,7 +106,10 @@ const filter = defineModel<ArtworkFilter>({ default: () => ({}) });
 
 const { t } = useI18n();
 
-const query = ref('');
+const emit = defineEmits<{
+  search: [query: string]
+  clearSearch: []
+}>();
 
 // Filter groups are collapsed behind a toggle on mobile, always visible from `md` up
 const filtersOpen = ref(false);
