@@ -1,11 +1,13 @@
 <template>
   <div class="">
     <ExploreFilter
+      v-model="filter"
       :highlight="highlight"
+      :aggregations="aggregations"
     />
 
     <div class="container pb-8">
-      <div class="flex items-center justify-between mb-8 min-h-[75px]">
+      <div class="flex items-center justify-between mb-4 min-h-[75px] md:mb-8">
         <h2 class="text-heading-2">
           {{ artworkCountReadable }}
         </h2>
@@ -93,17 +95,39 @@ import {
   type Artwork,
   type ArtworkListResponse,
   type ArtworkListResponseMeta,
+  type ArtworkAggregations,
+  type ArtworkFilter,
 } from '../../../types/artwork';
 
 const {
   getList,
+  getAggregations,
   highlight = undefined,
 } = defineProps<{
-  getList: (orderBy: string, page: number) => Promise<ArtworkListResponse>
+  getList: (orderBy: string, page: number, filter: ArtworkFilter) => Promise<ArtworkListResponse>
+  getAggregations: (filter: ArtworkFilter) => Promise<ArtworkAggregations>
   highlight?: 'filter' | 'search' | undefined
 }>();
 
 const { t } = useI18n();
+
+// Filter
+const filter = ref<ArtworkFilter>({});
+const aggregations = ref<ArtworkAggregations>({});
+
+let aggregationsRequestId = 0;
+
+const loadAggregations = async () => {
+  const currentRequestId = ++aggregationsRequestId;
+  try {
+    const result = await getAggregations(filter.value);
+    if (currentRequestId === aggregationsRequestId) {
+      aggregations.value = result;
+    }
+  } catch {
+    // Keep the previous options; the list itself reports load errors
+  }
+};
 
 // Items
 const orderBy = ref('id');
@@ -144,7 +168,7 @@ const loadItems = async () => {
   // A new first page supersedes any in-flight load more request
   isLoadingMore.value = false;
   try {
-    const result = await getList(orderBy.value, 1);
+    const result = await getList(orderBy.value, 1, filter.value);
     if (currentRequestId !== requestId) {
       return;
     }
@@ -170,7 +194,7 @@ const loadMore = async () => {
   const nextPage = currentPage.value + 1;
   isLoadingMore.value = true;
   try {
-    const result = await getList(orderBy.value, nextPage);
+    const result = await getList(orderBy.value, nextPage, filter.value);
     if (currentRequestId !== requestId) {
       return;
     }
@@ -189,5 +213,10 @@ const loadMore = async () => {
 };
 
 watch(orderBy, loadItems);
+watch(filter, () => {
+  loadItems();
+  loadAggregations();
+});
 loadItems();
+loadAggregations();
 </script>

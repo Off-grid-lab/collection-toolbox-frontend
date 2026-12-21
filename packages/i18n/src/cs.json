@@ -47,6 +47,7 @@
     "filterResults": "Filtrovat výsledky",
     "appliedFilters": "Aplikované filtry",
     "clearAll": "Odstranit všechny filtry",
+    "toggle": "Filtr",
     "groups": {
       "author": "Autor",
       "artType": "Výtvarný druh",

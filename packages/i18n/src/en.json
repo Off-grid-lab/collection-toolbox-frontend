@@ -47,6 +47,7 @@
     "filterResults": "Filter results",
     "appliedFilters": "Applied filters",
     "clearAll": "Clear all filters",
+    "toggle": "Filter",
     "groups": {
       "author": "Author",
       "artType": "Art type",

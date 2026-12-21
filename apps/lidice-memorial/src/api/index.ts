@@ -1,16 +1,19 @@
 import axios from 'axios';
 import type {
   Artwork,
+  ArtworkAggregations,
   ArtworkCollectionDetail,
   ArtworkCollectionDetailResponse,
   ArtworkCollectionListResponse,
   ArtworkDetailResponse,
+  ArtworkFilter,
   ArtworkListResponse,
 } from '@metafori/components';
 import mockIndex from './mock/index.json';
 import mockDetail from './mock/detail.json';
 import mockCollections from './mock/collections.json';
 import mockCollectionDetail from './mock/collection-detail.json';
+import mockAggregations from './mock/aggregations.json';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
@@ -41,18 +44,42 @@ const paginateMock = (all: Artwork[], page: number): ArtworkListResponse => {
 
 const mockArtworks = mockIndex as unknown as ArtworkListResponse;
 
+const appendFilterParams = (params: URLSearchParams, filter: ArtworkFilter) => {
+  Object.entries(filter).forEach(([key, values]) => {
+    values.forEach((value) => params.append(`filter[${key}][]`, value));
+  });
+};
+
 const getList = async (
   orderBy: string = 'id',
   page: number = 1,
+  filter: ArtworkFilter = {},
 ): Promise<ArtworkListResponse> => {
   if (USE_MOCK) {
     return paginateMock(mockArtworks.data, page);
   }
 
-  const { data } = await api.get<ArtworkListResponse>(
-    `/artworks?sort=${orderBy}&per_page=${PER_PAGE}&page=${page}`,
-  );
+  const params = new URLSearchParams({
+    sort: orderBy,
+    per_page: PER_PAGE.toString(),
+    page: page.toString(),
+  });
+  appendFilterParams(params, filter);
+
+  const { data } = await api.get<ArtworkListResponse>(`/artworks?${params.toString()}`);
   return data;
+};
+
+const getAggregations = async (filter: ArtworkFilter = {}): Promise<ArtworkAggregations> => {
+  if (USE_MOCK) {
+    return mockAggregations.data as ArtworkAggregations;
+  }
+
+  const params = new URLSearchParams();
+  appendFilterParams(params, filter);
+
+  const { data } = await api.get<{ data: ArtworkAggregations }>(`/artworks/aggregations?${params.toString()}`);
+  return data.data;
 };
 
 const getById = async (id: string): Promise<ArtworkDetailResponse> => {
@@ -106,6 +133,7 @@ const getCollectionArtworks = async (
 
 export {
   getList,
+  getAggregations,
   getById,
   getCollections,
   getCollectionById,
