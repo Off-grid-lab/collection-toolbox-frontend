@@ -82,6 +82,19 @@ export type ArtworkListResponse = {
   links?: ListResponseLinks;
 };
 
+/* Aggregations */
+export type ArtworkAggregationOption = {
+  value: string;
+  label: string;
+  count: number;
+};
+
+// Keyed by filter field, e.g. `author.label`, `work_types`
+export type ArtworkAggregations = Record<string, ArtworkAggregationOption[]>;
+
+// Selected values keyed by filter field, sent as `filter[field][]=value`
+export type ArtworkFilter = Record<string, string[]>;
+
 /* Collections */
 export type ArtworkCollectionImage = ArtworkMedia;
 

@@ -2,13 +2,13 @@
   <div class="relative">
     <BaseIcon
       icon="magnifyingGlass"
-      :size="48"
-      class="absolute left-0 top-2"
+      :size="32"
+      class="absolute left-0 top-1 size-8 md:top-2 md:!size-12"
     />
     <input
       v-model="model"
       type="text"
-      class="w-full text-current text-display-3 border-b-2 placeholder:text-current pl-16 py-1"
+      class="w-full text-current text-heading-1 border-b-2 placeholder:text-current pl-16 py-1 md:text-display-3"
       :class="[ focusClasses ]"
       :placeholder="t('exploreFilter.searchPlaceholder')"
     >

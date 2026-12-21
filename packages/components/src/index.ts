@@ -6,6 +6,7 @@ export type {
   Artwork, ArtworkCollection, ArtworkCollectionDetail, ArtworkCollectionDetailResponse, ArtworkCollectionListResponse, ArtworkCollectionPreview,
   ArtworkCollectionAttributes,
   ArtworkCollectionImage, ArtworkDatespan, ArtworkDetail, ArtworkListResponse, ArtworkListResponseMeta,
+  ArtworkAggregationOption, ArtworkAggregations, ArtworkFilter,
   ArtworkAuthor, ArtworkDetailCollection, ArtworkDetailResponse, ArtworkMedia, ArtworkMediaConversion, ListResponseLinks, ResourceKey,
 } from './types/artwork';
 

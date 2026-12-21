@@ -1,0 +1,874 @@
+{
+    "data": {
+        "author.label": [
+            {
+                "value": "autor nezn\u00e1m\u00fd",
+                "label": "autor nezn\u00e1m\u00fd",
+                "count": 1402
+            },
+            {
+                "value": "Spole\u010dnost pro obnovu Lidic (ateli\u00e9r)",
+                "label": "Spole\u010dnost pro obnovu Lidic (ateli\u00e9r)",
+                "count": 169
+            },
+            {
+                "value": "\u010cTK (fotograf)",
+                "label": "\u010cTK (fotograf)",
+                "count": 145
+            },
+            {
+                "value": "Junek V\u00e1clav",
+                "label": "Junek V\u00e1clav",
+                "count": 22
+            },
+            {
+                "value": "Hok\u016fv Ji\u0159\u00ed",
+                "label": "Hok\u016fv Ji\u0159\u00ed",
+                "count": 15
+            },
+            {
+                "value": "Foto - Olga Mich\u00e1lkov\u00e1, Praha (fotograf)",
+                "label": "Foto - Olga Mich\u00e1lkov\u00e1, Praha (fotograf)",
+                "count": 12
+            },
+            {
+                "value": "\u010cTK (autor pozitivu)",
+                "label": "\u010cTK (autor pozitivu)",
+                "count": 9
+            },
+            {
+                "value": "Vlado Litvin",
+                "label": "Vlado Litvin",
+                "count": 6
+            },
+            {
+                "value": "Grundig Lea",
+                "label": "Grundig Lea",
+                "count": 5
+            },
+            {
+                "value": "Orlowski Hans",
+                "label": "Orlowski Hans",
+                "count": 4
+            },
+            {
+                "value": "Arndt Fridrich",
+                "label": "Arndt Fridrich",
+                "count": 3
+            },
+            {
+                "value": "Bondzin Gerhard",
+                "label": "Bondzin Gerhard",
+                "count": 3
+            },
+            {
+                "value": "Carzou Jean",
+                "label": "Carzou Jean",
+                "count": 3
+            },
+            {
+                "value": "Cremer Fritz",
+                "label": "Cremer Fritz",
+                "count": 3
+            },
+            {
+                "value": "Foto atelier V. Petrl\u00edk, Bu\u0161t\u011bhrad (fotograf)",
+                "label": "Foto atelier V. Petrl\u00edk, Bu\u0161t\u011bhrad (fotograf)",
+                "count": 3
+            },
+            {
+                "value": "Krop Hildo",
+                "label": "Krop Hildo",
+                "count": 3
+            },
+            {
+                "value": "Mattheuer-Neust\u00e4dt Ursula",
+                "label": "Mattheuer-Neust\u00e4dt Ursula",
+                "count": 3
+            },
+            {
+                "value": "Mau Toni",
+                "label": "Mau Toni",
+                "count": 3
+            },
+            {
+                "value": "Sandberg Herbert",
+                "label": "Sandberg Herbert",
+                "count": 3
+            },
+            {
+                "value": "Schubert Wolfram",
+                "label": "Schubert Wolfram",
+                "count": 3
+            },
+            {
+                "value": "VEB Fernmeldewerk Arnstadt (fotograf)",
+                "label": "VEB Fernmeldewerk Arnstadt (fotograf)",
+                "count": 3
+            },
+            {
+                "value": "Beier-Red Alfred",
+                "label": "Beier-Red Alfred",
+                "count": 2
+            },
+            {
+                "value": "Bianga Karl",
+                "label": "Bianga Karl",
+                "count": 2
+            },
+            {
+                "value": "Blake Peter",
+                "label": "Blake Peter",
+                "count": 2
+            },
+            {
+                "value": "Dittner Sieghart",
+                "label": "Dittner Sieghart",
+                "count": 2
+            },
+            {
+                "value": "Drechsel Horst",
+                "label": "Drechsel Horst",
+                "count": 2
+            },
+            {
+                "value": "FOTO \u0160R\u00c1MEK Hlinsko (fotograf)",
+                "label": "FOTO \u0160R\u00c1MEK Hlinsko (fotograf)",
+                "count": 2
+            },
+            {
+                "value": "Haas Leo",
+                "label": "Haas Leo",
+                "count": 2
+            },
+            {
+                "value": "Jazdzewski Ernst",
+                "label": "Jazdzewski Ernst",
+                "count": 2
+            },
+            {
+                "value": "Kahane Doris",
+                "label": "Kahane Doris",
+                "count": 2
+            },
+            {
+                "value": "Kapeln\u00edk LAD HU\u0158\u00cdK syn Praha XIII (fotograf)",
+                "label": "Kapeln\u00edk LAD HU\u0158\u00cdK syn Praha XIII (fotograf)",
+                "count": 2
+            },
+            {
+                "value": "Kiy Rolf",
+                "label": "Kiy Rolf",
+                "count": 2
+            },
+            {
+                "value": "Kolektiv autor\u016f",
+                "label": "Kolektiv autor\u016f",
+                "count": 2
+            },
+            {
+                "value": "Kossatz Jo",
+                "label": "Kossatz Jo",
+                "count": 2
+            },
+            {
+                "value": "Lanzendorf Heinz",
+                "label": "Lanzendorf Heinz",
+                "count": 2
+            },
+            {
+                "value": "Mosebekk Olav",
+                "label": "Mosebekk Olav",
+                "count": 2
+            },
+            {
+                "value": "M\u00fcnch Armin",
+                "label": "M\u00fcnch Armin",
+                "count": 2
+            },
+            {
+                "value": "Poltiniak Kurt",
+                "label": "Poltiniak Kurt",
+                "count": 2
+            },
+            {
+                "value": "Sheikh Ahmed",
+                "label": "Sheikh Ahmed",
+                "count": 2
+            },
+            {
+                "value": "Silovsk\u00fd Vladim\u00edr",
+                "label": "Silovsk\u00fd Vladim\u00edr",
+                "count": 2
+            },
+            {
+                "value": "Spear Ruskin",
+                "label": "Spear Ruskin",
+                "count": 2
+            },
+            {
+                "value": "Stempel Horst",
+                "label": "Stempel Horst",
+                "count": 2
+            },
+            {
+                "value": "Tamaya",
+                "label": "Tamaya",
+                "count": 2
+            },
+            {
+                "value": "Tapiovaara Tapio",
+                "label": "Tapiovaara Tapio",
+                "count": 2
+            },
+            {
+                "value": "Triebs Gertrud",
+                "label": "Triebs Gertrud",
+                "count": 2
+            },
+            {
+                "value": "T\u00f3t Endre",
+                "label": "T\u00f3t Endre",
+                "count": 2
+            },
+            {
+                "value": "W\u00fcrtz \u00c1d\u00e1m",
+                "label": "W\u00fcrtz \u00c1d\u00e1m",
+                "count": 2
+            },
+            {
+                "value": "Adler Richard",
+                "label": "Adler Richard",
+                "count": 1
+            },
+            {
+                "value": "Alvarez Carlos H.",
+                "label": "Alvarez Carlos H.",
+                "count": 1
+            },
+            {
+                "value": "Aulie Reidar",
+                "label": "Aulie Reidar",
+                "count": 1
+            },
+            {
+                "value": "Ayrton Michael",
+                "label": "Ayrton Michael",
+                "count": 1
+            },
+            {
+                "value": "Bartosch Jubel",
+                "label": "Bartosch Jubel",
+                "count": 1
+            },
+            {
+                "value": "Becker Ludwig",
+                "label": "Becker Ludwig",
+                "count": 1
+            },
+            {
+                "value": "Berthier Jean",
+                "label": "Berthier Jean",
+                "count": 1
+            },
+            {
+                "value": "Bitzan Ion",
+                "label": "Bitzan Ion",
+                "count": 1
+            },
+            {
+                "value": "Blanquart Anna-Marie",
+                "label": "Blanquart Anna-Marie",
+                "count": 1
+            },
+            {
+                "value": "Borsos Mikl\u00f3s",
+                "label": "Borsos Mikl\u00f3s",
+                "count": 1
+            },
+            {
+                "value": "Bowyer William",
+                "label": "Bowyer William",
+                "count": 1
+            },
+            {
+                "value": "Braat Leendert Johan Pieter",
+                "label": "Braat Leendert Johan Pieter",
+                "count": 1
+            },
+            {
+                "value": "Braat Maaike",
+                "label": "Braat Maaike",
+                "count": 1
+            },
+            {
+                "value": "Br\u0103dut Covaliu",
+                "label": "Br\u0103dut Covaliu",
+                "count": 1
+            },
+            {
+                "value": "Buhler Robert RA",
+                "label": "Buhler Robert RA",
+                "count": 1
+            },
+            {
+                "value": "Csoh\u00e1ny K\u00e1lm\u00e1n",
+                "label": "Csoh\u00e1ny K\u00e1lm\u00e1n",
+                "count": 1
+            },
+            {
+                "value": "Cucconi Lia Baraldi",
+                "label": "Cucconi Lia Baraldi",
+                "count": 1
+            },
+            {
+                "value": "Damm Otto",
+                "label": "Damm Otto",
+                "count": 1
+            },
+            {
+                "value": "Degner Arthur",
+                "label": "Degner Arthur",
+                "count": 1
+            },
+            {
+                "value": "Di Fidio Guido",
+                "label": "Di Fidio Guido",
+                "count": 1
+            },
+            {
+                "value": "Diehl Helmuth",
+                "label": "Diehl Helmuth",
+                "count": 1
+            },
+            {
+                "value": "Din N.",
+                "label": "Din N.",
+                "count": 1
+            },
+            {
+                "value": "Dreyer-Tamura Fritz",
+                "label": "Dreyer-Tamura Fritz",
+                "count": 1
+            },
+            {
+                "value": "Eberling Torre",
+                "label": "Eberling Torre",
+                "count": 1
+            },
+            {
+                "value": "Effel Jean",
+                "label": "Effel Jean",
+                "count": 1
+            },
+            {
+                "value": "Eisler Georg",
+                "label": "Eisler Georg",
+                "count": 1
+            },
+            {
+                "value": "Enge Erich",
+                "label": "Enge Erich",
+                "count": 1
+            },
+            {
+                "value": "Evans Merlyn",
+                "label": "Evans Merlyn",
+                "count": 1
+            },
+            {
+                "value": "FOTO KISIL D\u011b\u010d\u00edn (ateli\u00e9r)",
+                "label": "FOTO KISIL D\u011b\u010d\u00edn (ateli\u00e9r)",
+                "count": 1
+            },
+            {
+                "value": "Faber Rolf",
+                "label": "Faber Rolf",
+                "count": 1
+            },
+            {
+                "value": "Fabien Louis",
+                "label": "Fabien Louis",
+                "count": 1
+            },
+            {
+                "value": "Fam\u00edra Emanuel",
+                "label": "Fam\u00edra Emanuel",
+                "count": 1
+            },
+            {
+                "value": "Fares Boukhatem",
+                "label": "Fares Boukhatem",
+                "count": 1
+            },
+            {
+                "value": "Finne Henrik",
+                "label": "Finne Henrik",
+                "count": 1
+            },
+            {
+                "value": "Fitton James",
+                "label": "Fitton James",
+                "count": 1
+            },
+            {
+                "value": "Foto - V\u00e1clav Nov\u00e1k, Jarom\u011b\u0159 III\/406 (fotograf)",
+                "label": "Foto - V\u00e1clav Nov\u00e1k, Jarom\u011b\u0159 III\/406 (fotograf)",
+                "count": 1
+            },
+            {
+                "value": "Frankenstein Wolfgang",
+                "label": "Frankenstein Wolfgang",
+                "count": 1
+            },
+            {
+                "value": "F\u00f3nyi G\u00e9za",
+                "label": "F\u00f3nyi G\u00e9za",
+                "count": 1
+            },
+            {
+                "value": "G`Schrey Paran",
+                "label": "G`Schrey Paran",
+                "count": 1
+            },
+            {
+                "value": "Gregorio de la Fuente",
+                "label": "Gregorio de la Fuente",
+                "count": 1
+            },
+            {
+                "value": "Gross Franti\u0161ek",
+                "label": "Gross Franti\u0161ek",
+                "count": 1
+            },
+            {
+                "value": "Grundig Hans",
+                "label": "Grundig Hans",
+                "count": 1
+            },
+            {
+                "value": "Guderna Ladislav",
+                "label": "Guderna Ladislav",
+                "count": 1
+            },
+            {
+                "value": "Gustav Loreth",
+                "label": "Gustav Loreth",
+                "count": 1
+            },
+            {
+                "value": "Haase Volkmar",
+                "label": "Haase Volkmar",
+                "count": 1
+            },
+            {
+                "value": "Hagen Else",
+                "label": "Hagen Else",
+                "count": 1
+            },
+            {
+                "value": "Hebbar Kattingeri Krishna",
+                "label": "Hebbar Kattingeri Krishna",
+                "count": 1
+            },
+            {
+                "value": "Hellem Einar C.",
+                "label": "Hellem Einar C.",
+                "count": 1
+            },
+            {
+                "value": "Henry de Waroquier",
+                "label": "Henry de Waroquier",
+                "count": 1
+            },
+            {
+                "value": "Heramb Thore",
+                "label": "Heramb Thore",
+                "count": 1
+            },
+            {
+                "value": "Hilt Odd",
+                "label": "Hilt Odd",
+                "count": 1
+            },
+            {
+                "value": "Hol\u00fd Miloslav",
+                "label": "Hol\u00fd Miloslav",
+                "count": 1
+            },
+            {
+                "value": "Jablonskaja Tatiana",
+                "label": "Jablonskaja Tatiana",
+                "count": 1
+            }
+        ],
+        "work_types": [
+            {
+                "value": "photograph",
+                "label": "fotografie",
+                "count": 1411
+            },
+            {
+                "value": "print",
+                "label": "grafika",
+                "count": 140
+            },
+            {
+                "value": "painting",
+                "label": "malba",
+                "count": 73
+            },
+            {
+                "value": "drawing",
+                "label": "kresba",
+                "count": 41
+            },
+            {
+                "value": "sculpture",
+                "label": "plastika",
+                "count": 4
+            },
+            {
+                "value": "applied-art",
+                "label": "u\u017eit\u00e9 um\u011bn\u00ed",
+                "count": 2
+            }
+        ],
+        "object_types": [
+            {
+                "value": "positive",
+                "label": "pozitiv",
+                "count": 1393
+            },
+            {
+                "value": "postcard",
+                "label": "pohlednice",
+                "count": 15
+            }
+        ],
+        "author.person_id": [],
+        "acquisition_method": [
+            {
+                "value": "donation",
+                "label": "dar",
+                "count": 263
+            }
+        ],
+        "techniques": [
+            {
+                "value": "black-and-white-photography",
+                "label": "\u010dernob\u00edl\u00e1 fotografie",
+                "count": 1591
+            },
+            {
+                "value": "photography",
+                "label": "fotografie",
+                "count": 143
+            },
+            {
+                "value": "oil",
+                "label": "olej",
+                "count": 59
+            },
+            {
+                "value": "lithography",
+                "label": "litografie",
+                "count": 45
+            },
+            {
+                "value": "color-photography",
+                "label": "barevn\u00e1 fotografie",
+                "count": 15
+            },
+            {
+                "value": "etching",
+                "label": "lept",
+                "count": 15
+            },
+            {
+                "value": "wood-engraving",
+                "label": "d\u0159evoryt (xylografie)",
+                "count": 12
+            },
+            {
+                "value": "drypoint",
+                "label": "such\u00e1 jehla",
+                "count": 9
+            },
+            {
+                "value": "pastel",
+                "label": "pastel",
+                "count": 8
+            },
+            {
+                "value": "ink",
+                "label": "tu\u0161",
+                "count": 7
+            },
+            {
+                "value": "linocut",
+                "label": "linoryt",
+                "count": 6
+            },
+            {
+                "value": "pencil",
+                "label": "tu\u017eka",
+                "count": 6
+            },
+            {
+                "value": "watercolor",
+                "label": "akvarel",
+                "count": 6
+            },
+            {
+                "value": "woodcut",
+                "label": "d\u0159evo\u0159ez",
+                "count": 6
+            },
+            {
+                "value": "aquatint",
+                "label": "akvatinta",
+                "count": 5
+            },
+            {
+                "value": "mixed-media",
+                "label": "kombinovan\u00e1 technika",
+                "count": 5
+            },
+            {
+                "value": "tempera",
+                "label": "tempera",
+                "count": 5
+            },
+            {
+                "value": "charcoal",
+                "label": "uhel",
+                "count": 4
+            },
+            {
+                "value": "color-lithography",
+                "label": "barevn\u00e1 litografie",
+                "count": 4
+            },
+            {
+                "value": "serigraphy",
+                "label": "serigrafie",
+                "count": 4
+            },
+            {
+                "value": "black-chalk",
+                "label": "\u010dern\u00e1 k\u0159\u00edda",
+                "count": 3
+            },
+            {
+                "value": "color-etching",
+                "label": "barevn\u00fd lept",
+                "count": 3
+            },
+            {
+                "value": "acrylic",
+                "label": "akryl",
+                "count": 2
+            },
+            {
+                "value": "collage",
+                "label": "kol\u00e1\u017e",
+                "count": 2
+            },
+            {
+                "value": "color-woodcut",
+                "label": "barevn\u00fd d\u0159evo\u0159ez",
+                "count": 2
+            },
+            {
+                "value": "gouache",
+                "label": "kva\u0161",
+                "count": 2
+            },
+            {
+                "value": "lithography-tint",
+                "label": "litografie s podtiskem",
+                "count": 2
+            },
+            {
+                "value": "pen-drawing",
+                "label": "kresba perem",
+                "count": 2
+            },
+            {
+                "value": "art-protis",
+                "label": "art-protis",
+                "count": 1
+            },
+            {
+                "value": "casting",
+                "label": "odl\u00e9v\u00e1n\u00ed",
+                "count": 1
+            },
+            {
+                "value": "chalk",
+                "label": "k\u0159\u00edda",
+                "count": 1
+            },
+            {
+                "value": "color-print",
+                "label": "barevn\u00fd tisk",
+                "count": 1
+            },
+            {
+                "value": "colored-ink",
+                "label": "barevn\u00e1 tu\u0161",
+                "count": 1
+            },
+            {
+                "value": "colored-ink-drawing",
+                "label": "kolorovan\u00e1 tu\u0161",
+                "count": 1
+            },
+            {
+                "value": "colored-material-print",
+                "label": "kolorovan\u00fd materi\u00e1lov\u00fd tisk",
+                "count": 1
+            },
+            {
+                "value": "drawing",
+                "label": "kresba",
+                "count": 1
+            },
+            {
+                "value": "gilding",
+                "label": "zlacen\u00ed",
+                "count": 1
+            },
+            {
+                "value": "hammered-relief",
+                "label": "tepan\u00fd reli\u00e9f",
+                "count": 1
+            },
+            {
+                "value": "ink-wash",
+                "label": "lav\u00edrovan\u00e1 tu\u0161",
+                "count": 1
+            },
+            {
+                "value": "material-print",
+                "label": "materi\u00e1lov\u00fd tisk",
+                "count": 1
+            },
+            {
+                "value": "other",
+                "label": "jin\u00e1 technika",
+                "count": 1
+            },
+            {
+                "value": "print",
+                "label": "tisk",
+                "count": 1
+            },
+            {
+                "value": "relief",
+                "label": "reli\u00e9f",
+                "count": 1
+            },
+            {
+                "value": "sgraffito",
+                "label": "sgrafito",
+                "count": 1
+            },
+            {
+                "value": "tapestry-weaving",
+                "label": "tkan\u00ed gobel\u00ednu",
+                "count": 1
+            }
+        ],
+        "collection.id": [
+            {
+                "value": "1",
+                "label": "Fotografie, filmy, videoz\u00e1znamy a jin\u00e1 m\u00e9dia",
+                "count": 1750
+            },
+            {
+                "value": "2",
+                "label": "Lidick\u00e1 sb\u00edrka um\u011bn\u00ed",
+                "count": 262
+            }
+        ],
+        "mediums": [
+            {
+                "value": "paper-cardboard",
+                "label": "pap\u00edr polokarton",
+                "count": 1468
+            },
+            {
+                "value": "paper",
+                "label": "pap\u00edr",
+                "count": 207
+            },
+            {
+                "value": "canvas",
+                "label": "pl\u00e1tno",
+                "count": 58
+            },
+            {
+                "value": "cardboard",
+                "label": "lepenka",
+                "count": 8
+            },
+            {
+                "value": "paper-polyester",
+                "label": "polyesterov\u00fd pap\u00edr",
+                "count": 6
+            },
+            {
+                "value": "hardboard",
+                "label": "sololit",
+                "count": 3
+            },
+            {
+                "value": "paperboard",
+                "label": "karton",
+                "count": 2
+            },
+            {
+                "value": "bronze",
+                "label": "bronz",
+                "count": 1
+            },
+            {
+                "value": "copper",
+                "label": "m\u011b\u010f",
+                "count": 1
+            },
+            {
+                "value": "plaster",
+                "label": "s\u00e1dra",
+                "count": 1
+            },
+            {
+                "value": "plastic",
+                "label": "plast",
+                "count": 1
+            },
+            {
+                "value": "plywood",
+                "label": "p\u0159ekli\u017eka",
+                "count": 1
+            },
+            {
+                "value": "silver-gelatin-paper",
+                "label": "bromost\u0159\u00edbrn\u00fd pap\u00edr",
+                "count": 1
+            },
+            {
+                "value": "tin",
+                "label": "c\u00edn",
+                "count": 1
+            },
+            {
+                "value": "wool",
+                "label": "vlna",
+                "count": 1
+            }
+        ]
+    }
+}
