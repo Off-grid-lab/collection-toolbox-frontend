@@ -67,7 +67,7 @@ const findLoadMoreButton = (wrapper: ReturnType<typeof mount>) => wrapper
 describe('ExploreView', () => {
   it('calls getList on mount with the default order and first page', () => {
     const { getList } = mountView();
-    expect(getList).toHaveBeenCalledWith('id', 1, {});
+    expect(getList).toHaveBeenCalledWith('id', 1, {}, '');
   });
 
   it('renders one ArtworkCard per returned item', async () => {
@@ -92,7 +92,7 @@ describe('ExploreView', () => {
     await wrapper.find('select').setValue('-age');
     await flushPromises();
 
-    expect(getList).toHaveBeenCalledWith('-age', 1, {});
+    expect(getList).toHaveBeenCalledWith('-age', 1, {}, '');
   });
 
   it('ignores a stale response when an earlier query resolves after a newer one', async () => {
@@ -135,7 +135,7 @@ describe('ExploreView', () => {
     await flushPromises();
 
     expect(getList).toHaveBeenCalledTimes(2);
-    expect(getList).toHaveBeenLastCalledWith('id', 2, {});
+    expect(getList).toHaveBeenLastCalledWith('id', 2, {}, '');
     expect(wrapper.findAllComponents({ name: 'ArtworkCard' })).toHaveLength(2);
   });
 
@@ -159,7 +159,7 @@ describe('ExploreView', () => {
     await findLoadMoreButton(wrapper)!.trigger('click');
     await flushPromises();
 
-    expect(getList).toHaveBeenLastCalledWith('id', 3, {});
+    expect(getList).toHaveBeenLastCalledWith('id', 3, {}, '');
     expect(wrapper.findAllComponents({ name: 'ArtworkCard' })).toHaveLength(3);
   });
 

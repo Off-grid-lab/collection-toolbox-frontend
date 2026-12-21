@@ -44,6 +44,7 @@
   },
   "exploreFilter": {
     "searchPlaceholder": "Hľadaj v katalógu",
+    "search": "Hľadať",
     "filterResults": "Filtrovať výsledky",
     "appliedFilters": "Aplikované filtre",
     "clearAll": "Odstrániť všetky filtre",
