@@ -89,10 +89,10 @@ describe('ExploreView', () => {
     await flushPromises();
     getList.mockClear();
 
-    await wrapper.find('select').setValue('-age');
+    await wrapper.find('select').setValue('-creation_date');
     await flushPromises();
 
-    expect(getList).toHaveBeenCalledWith('-age', 1, {}, '');
+    expect(getList).toHaveBeenCalledWith('-creation_date', 1, {}, '');
   });
 
   it('ignores a stale response when an earlier query resolves after a newer one', async () => {
@@ -106,7 +106,7 @@ describe('ExploreView', () => {
     const { wrapper } = mountView(getList);
     await flushPromises();
 
-    await wrapper.find('select').setValue('-age');
+    await wrapper.find('select').setValue('-creation_date');
     await flushPromises();
     await wrapper.find('select').setValue('id');
     await flushPromises();
