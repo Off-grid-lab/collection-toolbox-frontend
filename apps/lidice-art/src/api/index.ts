@@ -39,12 +39,14 @@ const paginateMock = (all: Artwork[], page: number): ArtworkListResponse => {
   };
 };
 
+const mockArtworks = mockIndex as unknown as ArtworkListResponse;
+
 const getList = async (
   orderBy: string = 'id',
   page: number = 1,
 ): Promise<ArtworkListResponse> => {
   if (USE_MOCK) {
-    return paginateMock(mockIndex.data as Artwork[], page);
+    return paginateMock(mockArtworks.data, page);
   }
 
   const { data } = await api.get<ArtworkListResponse>(
@@ -58,7 +60,7 @@ const getById = async (id: string): Promise<ArtworkDetailResponse> => {
     return mockDetail as ArtworkDetailResponse;
   }
   const { data } = await api.get<ArtworkDetailResponse>(
-    `/artworks/${id}?include=authors,collections`,
+    `/artworks/${id}?include=collections,media`,
   );
   return data;
 };
@@ -93,7 +95,7 @@ const getCollectionArtworks = async (
   page: number = 1,
 ): Promise<ArtworkListResponse> => {
   if (USE_MOCK) {
-    return paginateMock(mockIndex.data as Artwork[], page);
+    return paginateMock(mockArtworks.data, page);
   }
 
   const { data } = await api.get<ArtworkListResponse>(

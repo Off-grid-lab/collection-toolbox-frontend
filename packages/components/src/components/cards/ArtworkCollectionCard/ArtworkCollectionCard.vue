@@ -9,15 +9,14 @@
     <ArtworkCollectionThumbnailGrid
       v-if="images.length > 1"
       :images="images"
-      :title="collection.title"
       :class="{
         'h-[213px]': layout === 'vertical',
         'md:min-w-[300px] md:w-[300px]': layout === 'horizontal'
       }"
     />
     <ArtworkCollectionThumbnail
-      v-else-if="firstImage"
-      :src="firstImage"
+      v-else-if="firstImage?.conversions?.thumb?.url"
+      :src="firstImage.conversions.thumb.url"
       :title="collection.title"
       :class="{
         'h-[213px]': layout === 'vertical',
@@ -66,7 +65,7 @@ const {
 
 const emit = defineEmits(['open']);
 
-const images = computed(() => (collection.images ?? []).map((image) => image.src));
+const images = computed(() => collection.images ?? []);
 const firstImage = computed(() => images.value[0]);
 
 const { t } = useI18n();

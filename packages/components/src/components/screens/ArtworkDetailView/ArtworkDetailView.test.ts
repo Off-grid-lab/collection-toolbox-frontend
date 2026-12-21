@@ -43,19 +43,13 @@ const artworkDetail: ArtworkDetailResponse = {
           unit: { value: 'cm', label: 'cm' },
         },
       ],
+      authors: [{ label: 'Pablo Picasso', person: null }],
     },
     relationships: {
-      authors: { data: [{ id: '13', type: 'artwork_authors' }] },
       collections: { data: [{ id: '10', type: 'collections' }] },
     },
   },
   included: [
-    {
-      id: '13',
-      type: 'artwork_authors',
-      attributes: { label: 'Pablo Picasso' },
-      relationships: { person: { data: null } },
-    },
     {
       id: '10',
       type: 'collections',

@@ -93,17 +93,15 @@
                         "label": "cm"
                     }
                 }
+            ],
+            "authors": [
+                {
+                    "label": "Spole\u010dnost pro obnovu Lidic (ateli\u00e9r)",
+                    "person": null
+                }
             ]
         },
         "relationships": {
-            "authors": {
-                "data": [
-                    {
-                        "id": "11",
-                        "type": "artwork_authors"
-                    }
-                ]
-            },
             "collections": {
                 "data": [
                     {
@@ -123,18 +121,6 @@
         }
     },
     "included": [
-        {
-            "id": "11",
-            "type": "artwork_authors",
-            "attributes": {
-                "label": "Mr. Keeley Strosin"
-            },
-            "relationships": {
-                "person": {
-                    "data": null
-                }
-            }
-        },
         {
             "id": "1",
             "type": "collections",

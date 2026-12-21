@@ -3,10 +3,22 @@ import { type FuzzyDate } from '@metafori/shared';
 /* Helpers */
 export type ArtworkDatePrecision = 'day' | 'month' | 'year';
 
-export type ArtworkThumbnail = {
-  src: string;
+export type ArtworkMediaConversion = {
+  url: string;
   width: number;
   height: number;
+};
+
+export type ArtworkMedia = {
+  name: string;
+  file_name: string;
+  human_readable_size: string;
+  mime_type: string;
+  url: string;
+  conversions: {
+    thumb: ArtworkMediaConversion;
+    web?: ArtworkMediaConversion;
+  };
 };
 
 export type ArtworkOption = {
@@ -43,12 +55,13 @@ export type ListResponseLinks = {
 export type Artwork = {
   id: string;
   type: 'artworks';
-  thumbnail?: ArtworkThumbnail;
   attributes: {
     identifier?: string;
     slug: string;
     title: string;
     creation_date: FuzzyDate;
+    authors?: ArtworkAuthor[];
+    thumbnail?: ArtworkMedia | null;
   };
 };
 
@@ -70,7 +83,7 @@ export type ArtworkListResponse = {
 };
 
 /* Collections */
-export type ArtworkCollectionImage = ArtworkThumbnail;
+export type ArtworkCollectionImage = ArtworkMedia;
 
 export type ArtworkDatespanBound = {
   date: string;
@@ -144,11 +157,9 @@ export type ArtworkDetail = {
     acquisition_method: ArtworkOption | null;
     acquisition_date: FuzzyDate | null;
     measurements: ArtworkMeasurement[];
+    authors: ArtworkAuthor[];
   };
   relationships: {
-    authors: {
-      data: ResourceKey[];
-    };
     collections: {
       data: ResourceKey[];
     };
@@ -156,16 +167,8 @@ export type ArtworkDetail = {
 };
 
 export type ArtworkAuthor = {
-  id: string;
-  type: 'artwork_authors';
-  attributes: {
-    label: string;
-  };
-  relationships: {
-    person: {
-      data: ResourceKey | null;
-    };
-  };
+  label: string;
+  person: unknown | null;
 };
 
 export type ArtworkDetailCollection = {
@@ -176,5 +179,5 @@ export type ArtworkDetailCollection = {
 
 export type ArtworkDetailResponse = {
   data: ArtworkDetail;
-  included: (ArtworkAuthor | ArtworkDetailCollection)[];
+  included: ArtworkDetailCollection[];
 };

@@ -45,11 +45,11 @@
         >
           <template #default="{ item }">
             <ArtworkCard
-              :thumbnail="item.thumbnail?.src"
-              :thumbnail-width="item.thumbnail?.width"
-              :thumbnail-height="item.thumbnail?.height"
+              :thumbnail="item.attributes.thumbnail?.conversions?.thumb?.url"
+              :thumbnail-width="item.attributes.thumbnail?.conversions?.thumb?.width"
+              :thumbnail-height="item.attributes.thumbnail?.conversions?.thumb?.height"
               :title="item.attributes.title"
-              author="Test"
+              :authors="formatAuthors(item.attributes.authors)"
               :date="item.attributes.creation_date"
               :to="{
                 name: 'ArtworkDetail',
@@ -78,6 +78,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { formatAuthors } from '../../../misc/artwork';
 import { MasonryWall } from '@yeger/vue-masonry-wall';
 import ExploreFilter from '../../misc/ExploreFilter';
 

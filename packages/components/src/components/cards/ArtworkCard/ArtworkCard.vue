@@ -17,10 +17,10 @@
         {{ title }}
       </h2>
       <p
-        v-if="author"
+        v-if="authors"
         class="text-label-sm text-text-secondary"
       >
-        {{ author }}
+        {{ authors }}
       </p>
       <p
         v-if="date"
@@ -42,7 +42,7 @@ const {
   thumbnailWidth = null,
   thumbnailHeight = null,
   title,
-  author = null,
+  authors = null,
   date = null,
   to,
 } = defineProps<{
@@ -50,7 +50,7 @@ const {
   thumbnailWidth?: number,
   thumbnailHeight?: number,
   title: string
-  author?: string,
+  authors?: string,
   date?: FuzzyDate,
   to: RouteLocationRaw,
 }>();

@@ -2,7 +2,7 @@
   <img
     :src="src"
     :alt="title"
-    class="object-cover rounded-lg"
+    class="aspect-3/2 object-cover rounded-lg"
   >
 </template>
 

@@ -1,11 +1,12 @@
 export { focusClasses, focusBeforeClasses, disabledClasses } from './misc/reusableCss';
+export { formatAuthors } from './misc/artwork';
 
 // Types
 export type {
   Artwork, ArtworkCollection, ArtworkCollectionDetail, ArtworkCollectionDetailResponse, ArtworkCollectionListResponse, ArtworkCollectionPreview,
   ArtworkCollectionAttributes,
   ArtworkCollectionImage, ArtworkDatespan, ArtworkDetail, ArtworkListResponse, ArtworkListResponseMeta,
-  ArtworkAuthor, ArtworkDetailCollection, ArtworkDetailResponse, ResourceKey,
+  ArtworkAuthor, ArtworkDetailCollection, ArtworkDetailResponse, ArtworkMedia, ArtworkMediaConversion, ListResponseLinks, ResourceKey,
 } from './types/artwork';
 
 // Atoms
