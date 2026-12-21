@@ -11,7 +11,36 @@
                 "published_at": "2026-11-30T00:25:25.000000Z",
                 "is_featured": false,
                 "artworks_count": 5,
-                "images": []
+                "images": [
+                    {
+                        "name": "Image",
+                        "file_name": "Image.jpg",
+                        "human_readable_size": "20.94 MB",
+                        "mime_type": "image/jpg",
+                        "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                        "conversions": {
+                            "thumb": {
+                                "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                                "width": 900,
+                                "height": 600
+                            }
+                        }
+                    },
+                    {
+                        "name": "Image",
+                        "file_name": "Image.jpg",
+                        "human_readable_size": "20.94 MB",
+                        "mime_type": "image/jpg",
+                        "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                        "conversions": {
+                            "thumb": {
+                                "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                                "width": 900,
+                                "height": 600
+                            }
+                        }
+                    }
+                ]
             }
         },
         {

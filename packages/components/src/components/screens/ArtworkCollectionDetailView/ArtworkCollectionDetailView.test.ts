@@ -42,11 +42,19 @@ const collection: ArtworkCollectionDetail = {
 const makeArtwork = (id: number): Artwork => ({
   id: String(id),
   type: 'artworks',
-  thumbnail: { src: 'https://example.com/image.jpg', width: 900, height: 600 },
   attributes: {
     slug: `artwork-${id}`,
     title: `Artwork ${id}`,
     creation_date: { is_range: false, start: { date: '1937-01-01', precision: 'year' }, end: null },
+    authors: [{ label: 'Pablo Picasso', person: null }],
+    thumbnail: {
+      name: 'image',
+      file_name: 'image.jpg',
+      human_readable_size: '1 MB',
+      mime_type: 'image/jpeg',
+      url: 'https://example.com/image.jpg',
+      conversions: { thumb: { url: 'https://example.com/image-thumb.jpg', width: 900, height: 600 } },
+    },
   },
 });
 

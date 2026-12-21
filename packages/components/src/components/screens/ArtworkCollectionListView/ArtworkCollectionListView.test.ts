@@ -34,7 +34,14 @@ const makeCollection = (id: number, isFeatured = false): ArtworkCollection => ({
     published_at: '2024-03-01T12:00:00.000000Z',
     is_featured: isFeatured,
     artworks_count: 10,
-    images: [{ src: 'https://example.com/1.jpg', width: 900, height: 600 }],
+    images: [{
+      name: 'image',
+      file_name: '1.jpg',
+      human_readable_size: '1 MB',
+      mime_type: 'image/jpeg',
+      url: 'https://example.com/1.jpg',
+      conversions: { thumb: { url: 'https://example.com/1.jpg', width: 900, height: 600 } },
+    }],
   },
 });
 

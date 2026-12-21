@@ -82,6 +82,7 @@
 <script lang="ts" setup>
 import { ref, watch, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { formatAuthors } from '../../../misc/artwork';
 import { formatDatePeriod } from '@metafori/shared';
 import BreadcrumbList from '../../navigation/BreadcrumbList';
 import DetailSection from '../../detail/DetailSection';
@@ -219,15 +220,5 @@ const collections = computed(() => {
   });
 });
 
-const authorsReadable = computed(() => {
-  const authors = detail.value?.relationships.authors.data;
-  if (!authors) {
-    return null;
-  }
-  const names = authors.flatMap((rk) => {
-    const author = getRelatedResource(rk);
-    return author?.type === 'artwork_authors' ? [author.attributes.label] : [];
-  });
-  return names.join(', ');
-});
+const authorsReadable = computed(() => formatAuthors(detail.value?.attributes.authors));
 </script>
