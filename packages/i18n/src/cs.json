@@ -31,7 +31,9 @@
     "orderByOptions": {
       "newest": "Od nejnovějšího",
       "oldest": "Od nejstaršího",
-      "id": "Podle ID"
+      "id": "Podle ID",
+      "title": "Podle názvu (A–Z)",
+      "titleDescending": "Podle názvu (Z–A)"
     },
     "shownCount": "Zobrazeno 1-{shown} z {total} děl.",
     "loadMore": "Zobrazit další",
@@ -42,9 +44,11 @@
   },
   "exploreFilter": {
     "searchPlaceholder": "Hledej v katalogu",
+    "search": "Hledat",
     "filterResults": "Filtrovat výsledky",
     "appliedFilters": "Aplikované filtry",
     "clearAll": "Odstranit všechny filtry",
+    "toggle": "Filtr",
     "groups": {
       "author": "Autor",
       "artType": "Výtvarný druh",
@@ -60,12 +64,14 @@
     "license": "Licence",
     "partOfCollections": "Součást {count} kolekce | Součást {count} kolekcí | Součást {count} kolekcí",
     "metadata": {
+      "creationDate": "Datum vzniku",
       "dating": "Datace",
-      "dimensions": "Rozměry",
-      "material": "Materiál",
-      "technique": "Technika",
+      "measurements": "Rozměry",
+      "workTypes": "Výtvarný druh",
+      "mediums": "Materiál",
+      "techniques": "Technika",
       "acquisitionMethod": "Způsob akvizice",
-      "acquisitionYear": "Rok akvizice",
+      "acquisitionDate": "Datum akvizice",
       "locationOrigin": "Lokace / původ",
       "inventoryNumber": "Inventární číslo"
     },

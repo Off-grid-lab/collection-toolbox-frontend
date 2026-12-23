@@ -1,214 +1,1660 @@
 {
     "data": [
         {
-            "id": 1,
-            "image": "https://picsum.photos/id/10/780/620",
-            "title": "Tatranská krajina s figurálnou stafážou abstrakcie",
-            "author": "Karol Tibély",
-            "year": "1930"
+            "id": "1",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "JI0003\/o",
+                "slug": "CZE:LM.JI0003-o",
+                "title": "Le\u017e\u00e1ky",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 8.5,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 13.5,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "JI0003-o",
+                    "file_name": "JI0003-o.jp2",
+                    "human_readable_size": "18.56 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/JI0003-o.jp2?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=521f2325fcd54f3db49dde925302bc8b2dd8db9560b9119eb25dc0a145a0fe09",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/conversions\/JI0003-o-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=c3433e895164ddcb08f4676fc36ca2c17466a4ca05ae772ecd083073602b2855",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/conversions\/JI0003-o-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=59296eacc4e768f901f9d777af9c8b86555f014fe3b73f8f05549acdc0f613c2",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "Spole\u010dnost pro obnovu Lidic (ateli\u00e9r)",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "1",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 2,
-            "image": "https://picsum.photos/id/20/540/700",
-            "title": "Portrét ženy v červenom",
-            "author": "Ľudovít Fulla",
-            "year": "1945"
+            "id": "10",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "JI0004\/a",
+                "slug": "CZE:LM.JI0004-a",
+                "title": "Le\u017e\u00e1ky - n\u00e1vrhy pomn\u00edku",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 15,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 10.5,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "JI0004-a",
+                    "file_name": "JI0004-a.jp2",
+                    "human_readable_size": "24.05 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/JI0004-a.jp2?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=0992543dc8aef6af0b636eacd4792a26ad511c7908a607361025fb5474dfa085",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/conversions\/JI0004-a-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=e837251fc36a1495d8e3554157839358b85c404a1dfdeca47c82d35b10008db4",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/conversions\/JI0004-a-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=034ab14c8096d7313e1ef5435a0ea9859ed049c06fbaef2eeca336e8369ac56f",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "Spole\u010dnost pro obnovu Lidic (ateli\u00e9r)",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "10",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 3,
-            "image": "https://picsum.photos/id/39/680/560",
-            "title": "Zátiší s ovocím",
-            "author": "Martin Benka",
-            "year": "1952"
+            "id": "100",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "JI0015\/r",
+                "slug": "CZE:LM.JI0015-r",
+                "title": "Zahrani\u010dn\u00ed \u00fa\u010dastn\u00edci lidick\u00e9 pouti p\u0159i prohl\u00eddce Prahy",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 13,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "JI0015-r",
+                    "file_name": "JI0015-r.jp2",
+                    "human_readable_size": "11.44 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/100\/JI0015-r.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/100\/conversions\/JI0015-r-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=9d09a551b4fbc772c1ef26af62fbdee0ece08e0a8c4844284c1a52a4213acb7b",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/100\/conversions\/JI0015-r-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=480918cb7b1062b80b45ce083b645b9c9d38b1ce6097c1a3101afddf8a02b2b9",
+                            "width": 2048,
+                            "height": 1366
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "\u010cTK (fotograf)",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "100",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 4,
-            "image": "https://picsum.photos/id/48/500/750",
-            "title": "Dedina pri Váhu",
-            "author": "Miloš Alexander Bazovský",
-            "year": "1938"
+            "id": "1000",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/b",
+                "slug": "CZE:LM.D0079-b",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-b",
+                    "file_name": "D0079-b.jp2",
+                    "human_readable_size": "13.81 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/992\/D0079-b.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/992\/conversions\/D0079-b-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=53eb32b19cde26ae5f7263ed06ec558c7d13d7b9b79e19a79a85e050e9007f23",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/992\/conversions\/D0079-b-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=2e226731b8807a6c1ec818121ad323fb7555ee93c695eda5b88c5646e6824d4b",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "992",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 5,
-            "image": "https://picsum.photos/id/57/720/580",
-            "title": "Kúpanie chlapcov",
-            "author": "Ján Hála",
-            "year": "1921"
+            "id": "1001",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/c",
+                "slug": "CZE:LM.D0079-c",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-c",
+                    "file_name": "D0079-c.jp2",
+                    "human_readable_size": "13.03 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/993\/D0079-c.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/993\/conversions\/D0079-c-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=f78055e50b8782838de944f54d4cb4cd2c8aa5238f74f474fd2eeae2cdea5f56",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/993\/conversions\/D0079-c-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=5744f9d6776e00ae5cf3fec099e36aad6b4f4260178f8f5f03a5be6a69f67f12",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "993",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 6,
-            "image": "https://picsum.photos/id/65/600/800",
-            "title": "Abstrakcia č. 12",
-            "author": "Ernest Zmeták",
-            "year": "1967"
+            "id": "1002",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/d",
+                "slug": "CZE:LM.D0079-d",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-d",
+                    "file_name": "D0079-d.jp2",
+                    "human_readable_size": "12.22 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/994\/D0079-d.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/994\/conversions\/D0079-d-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=65176a0026f0fa1b9e74ec197016ddd7f5aba2f329e1dbecde1490a8421ac7bd",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/994\/conversions\/D0079-d-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=abdc60fda183f8987c1c7a14dbaef1505342c797c3b079fd96156b6e9697d941",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "994",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 7,
-            "image": "https://picsum.photos/id/74/760/500",
-            "title": "Letný deň na dedinskom dvore",
-            "author": "Gustáv Mallý",
-            "year": "1910"
+            "id": "1003",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/e",
+                "slug": "CZE:LM.D0079-e",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-e",
+                    "file_name": "D0079-e.jp2",
+                    "human_readable_size": "13.75 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/995\/D0079-e.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/995\/conversions\/D0079-e-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=35cfd14a5ab1aed821a02a1b3515baf045b10429fcc340212989233bfb62bb1b",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/995\/conversions\/D0079-e-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=0a2bfd0950fa0fc7fef6ff3bd86d7bd7c9c4f950ffd10f8fa3968107be064d78",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "995",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 8,
-            "image": "https://picsum.photos/id/83/550/690",
-            "title": "Dievča s knihou",
-            "author": "Jaroslav Augusta",
-            "year": "1948"
+            "id": "1004",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/f",
+                "slug": "CZE:LM.D0079-f",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-f",
+                    "file_name": "D0079-f.jp2",
+                    "human_readable_size": "12.15 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/996\/D0079-f.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/996\/conversions\/D0079-f-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=39f8052ce9ae42fa0c065d25b6567f69c1a1d4b189eb7bbc45694246735e3d6e",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/996\/conversions\/D0079-f-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=030fb3e2251e8f4b1b524c416ed82cf11217ba99b0d6c85635f5d0d08d3e3308",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "996",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 9,
-            "image": "https://picsum.photos/id/91/800/640",
-            "title": "Jesenná krajina",
-            "author": "Ľudovít Čordák",
-            "year": "1935"
+            "id": "1005",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/g",
+                "slug": "CZE:LM.D0079-g",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-g",
+                    "file_name": "D0079-g.jp2",
+                    "human_readable_size": "14.11 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/997\/D0079-g.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/997\/conversions\/D0079-g-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=b56bbb8fe7131576757f48586dfa1a29a0d2ac3398f618c695b126c19f667511",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/997\/conversions\/D0079-g-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=36f925420f7b09d858e1a238ed1567a4018069bf9f9fa93ed0ef9f4707fad664",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "997",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 10,
-            "image": "https://picsum.photos/id/103/620/780",
-            "title": "Rybári pri mori",
-            "author": "Imrich Weiner-Kráľ",
-            "year": "1929"
+            "id": "1006",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/h",
+                "slug": "CZE:LM.D0079-h",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-h",
+                    "file_name": "D0079-h.jp2",
+                    "human_readable_size": "12.65 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/998\/D0079-h.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/998\/conversions\/D0079-h-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=5c57c50908352d4f8adacbfde9f341bc910bbd009ffcf383f986a88958f5532b",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/998\/conversions\/D0079-h-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=b2065edb9aed2109f938aeadcfd8205b18990a6687b84ca971a8aa0ef871ad4c",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "998",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 11,
-            "image": "https://picsum.photos/id/119/740/560",
-            "title": "Zimná noc v meste",
-            "author": "Ján Mudroch",
-            "year": "1950"
+            "id": "1007",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/i",
+                "slug": "CZE:LM.D0079-i",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-i",
+                    "file_name": "D0079-i.jp2",
+                    "human_readable_size": "14.89 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/999\/D0079-i.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/999\/conversions\/D0079-i-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=ac3206c05243ea6d469070a0f792c3006fa2a53c10a714655df04af06e983f3c",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/999\/conversions\/D0079-i-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=561c2463e1b42d3b0060026919f4a6930b6c3c39b62d844b6956b387e60fdd7c",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "999",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
         },
         {
-            "id": 12,
-            "image": "https://picsum.photos/id/128/510/770",
-            "title": "Kvetinová záhrada",
-            "author": "Cyprián Majerník",
-            "year": "1943"
+            "id": "1008",
+            "type": "artworks",
+            "attributes": {
+                "identifier": "D0079\/j",
+                "slug": "CZE:LM.D0079-j",
+                "title": "N\u00e1v\u0161t\u011bva sov\u011btsk\u00fdch kosmonaut\u016f",
+                "description": null,
+                "dating": "",
+                "creation_date": null,
+                "work_types": [
+                    [
+                        {
+                            "value": "photograph",
+                            "label": "fotografie"
+                        }
+                    ]
+                ],
+                "object_types": [
+                    [
+                        {
+                            "value": "positive",
+                            "label": "pozitiv"
+                        }
+                    ]
+                ],
+                "mediums": [
+                    [
+                        {
+                            "value": "paper-cardboard",
+                            "label": "pap\u00edr polokarton"
+                        }
+                    ]
+                ],
+                "techniques": [
+                    [
+                        {
+                            "value": "black-and-white-photography",
+                            "label": "\u010dernob\u00edl\u00e1 fotografie"
+                        }
+                    ]
+                ],
+                "acquisition_method": null,
+                "acquisition_date": null,
+                "measurements": [
+                    {
+                        "type": {
+                            "value": "height",
+                            "label": "celkov\u00e1 v\u00fd\u0161ka\/d\u00e9lka"
+                        },
+                        "value": 12,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    },
+                    {
+                        "type": {
+                            "value": "width",
+                            "label": "\u0161\u00ed\u0159ka"
+                        },
+                        "value": 18,
+                        "unit": {
+                            "value": "cm",
+                            "label": "cm"
+                        }
+                    }
+                ],
+                "measurement_note": "",
+                "thumbnail": {
+                    "name": "D0079-j",
+                    "file_name": "D0079-j.jp2",
+                    "human_readable_size": "14.84 MB",
+                    "mime_type": "image\/jp2",
+                    "url": "\/storage\/1000\/D0079-j.jp2",
+                    "conversions": {
+                        "thumb": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1000\/conversions\/D0079-j-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=a78cb0d47b51f886f5b742fb5ea61bb6e259ae8277090fc9ba6eaa27f452aa04",
+                            "width": 800,
+                            "height": 533
+                        },
+                        "web": {
+                            "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1000\/conversions\/D0079-j-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=3c7351ca7790cc3ece6c804596c6695fd0ae7b6cf0a5e1012f6d0840dfbdb490",
+                            "width": 2048,
+                            "height": 1365
+                        }
+                    }
+                },
+                "authors": [
+                    {
+                        "label": "autor nezn\u00e1m\u00fd",
+                        "person": null
+                    }
+                ]
+            },
+            "relationships": {
+                "media": {
+                    "data": [
+                        {
+                            "id": "1000",
+                            "type": "media"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "links": {
+        "first": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=1",
+        "last": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=168",
+        "prev": null,
+        "next": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=2"
+    },
+    "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 168,
+        "links": [
+            {
+                "url": null,
+                "label": "pagination.previous",
+                "page": null,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=1",
+                "label": "1",
+                "page": 1,
+                "active": true
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=2",
+                "label": "2",
+                "page": 2,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=3",
+                "label": "3",
+                "page": 3,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=4",
+                "label": "4",
+                "page": 4,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=5",
+                "label": "5",
+                "page": 5,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=6",
+                "label": "6",
+                "page": 6,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=7",
+                "label": "7",
+                "page": 7,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=8",
+                "label": "8",
+                "page": 8,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=9",
+                "label": "9",
+                "page": 9,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=10",
+                "label": "10",
+                "page": 10,
+                "active": false
+            },
+            {
+                "url": null,
+                "label": "...",
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=167",
+                "label": "167",
+                "page": 167,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=168",
+                "label": "168",
+                "page": 168,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/artworks?query=%2A&page=2",
+                "label": "pagination.next",
+                "page": 2,
+                "active": false
+            }
+        ],
+        "path": "https:\/\/art.staging.metafori.com\/api\/artworks",
+        "per_page": 12,
+        "to": 12,
+        "total": 2012
+    },
+    "included": [
+        {
+            "id": "1",
+            "type": "media",
+            "attributes": {
+                "name": "JI0003-o",
+                "file_name": "JI0003-o.jp2",
+                "human_readable_size": "18.56 MB",
+                "mime_type": "image\/jp2",
+                "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/JI0003-o.jp2?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=521f2325fcd54f3db49dde925302bc8b2dd8db9560b9119eb25dc0a145a0fe09",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/conversions\/JI0003-o-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=c3433e895164ddcb08f4676fc36ca2c17466a4ca05ae772ecd083073602b2855",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1\/conversions\/JI0003-o-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=59296eacc4e768f901f9d777af9c8b86555f014fe3b73f8f05549acdc0f613c2",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 13,
-            "image": "https://picsum.photos/id/137/680/530",
-            "title": "Starý mlyn",
-            "author": "Ľudovít Fulla",
-            "year": "1960"
+            "id": "10",
+            "type": "media",
+            "attributes": {
+                "name": "JI0004-a",
+                "file_name": "JI0004-a.jp2",
+                "human_readable_size": "24.05 MB",
+                "mime_type": "image\/jp2",
+                "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/JI0004-a.jp2?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=0992543dc8aef6af0b636eacd4792a26ad511c7908a607361025fb5474dfa085",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/conversions\/JI0004-a-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=e837251fc36a1495d8e3554157839358b85c404a1dfdeca47c82d35b10008db4",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/10\/conversions\/JI0004-a-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=034ab14c8096d7313e1ef5435a0ea9859ed049c06fbaef2eeca336e8369ac56f",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 14,
-            "image": "https://picsum.photos/id/145/800/590",
-            "title": "Detský portrét",
-            "author": "Koloman Sokol",
-            "year": "1932"
+            "id": "100",
+            "type": "media",
+            "attributes": {
+                "name": "JI0015-r",
+                "file_name": "JI0015-r.jp2",
+                "human_readable_size": "11.44 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/100\/JI0015-r.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/100\/conversions\/JI0015-r-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=9d09a551b4fbc772c1ef26af62fbdee0ece08e0a8c4844284c1a52a4213acb7b",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/100\/conversions\/JI0015-r-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=480918cb7b1062b80b45ce083b645b9c9d38b1ce6097c1a3101afddf8a02b2b9",
+                        "width": 2048,
+                        "height": 1366
+                    }
+                }
+            }
         },
         {
-            "id": 15,
-            "image": "https://picsum.photos/id/152/570/720",
-            "title": "Podvečer nad riekou",
-            "author": "Miloš Alexander Bazovský",
-            "year": "1955"
+            "id": "992",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-b",
+                "file_name": "D0079-b.jp2",
+                "human_readable_size": "13.81 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/992\/D0079-b.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/992\/conversions\/D0079-b-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=53eb32b19cde26ae5f7263ed06ec558c7d13d7b9b79e19a79a85e050e9007f23",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/992\/conversions\/D0079-b-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=2e226731b8807a6c1ec818121ad323fb7555ee93c695eda5b88c5646e6824d4b",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 16,
-            "image": "https://picsum.photos/id/163/790/610",
-            "title": "Slovenská chalupa",
-            "author": "Martin Benka",
-            "year": "1947"
+            "id": "993",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-c",
+                "file_name": "D0079-c.jp2",
+                "human_readable_size": "13.03 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/993\/D0079-c.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/993\/conversions\/D0079-c-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=f78055e50b8782838de944f54d4cb4cd2c8aa5238f74f474fd2eeae2cdea5f56",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/993\/conversions\/D0079-c-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=5744f9d6776e00ae5cf3fec099e36aad6b4f4260178f8f5f03a5be6a69f67f12",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 17,
-            "image": "https://picsum.photos/id/175/640/800",
-            "title": "Tanečnice",
-            "author": "Július Nemčík",
-            "year": "1962"
+            "id": "994",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-d",
+                "file_name": "D0079-d.jp2",
+                "human_readable_size": "12.22 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/994\/D0079-d.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/994\/conversions\/D0079-d-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=65176a0026f0fa1b9e74ec197016ddd7f5aba2f329e1dbecde1490a8421ac7bd",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/994\/conversions\/D0079-d-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=abdc60fda183f8987c1c7a14dbaef1505342c797c3b079fd96156b6e9697d941",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 18,
-            "image": "https://picsum.photos/id/188/500/660",
-            "title": "Ranná hmla",
-            "author": "Karol Ondreička",
-            "year": "1958"
+            "id": "995",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-e",
+                "file_name": "D0079-e.jp2",
+                "human_readable_size": "13.75 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/995\/D0079-e.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/995\/conversions\/D0079-e-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=35cfd14a5ab1aed821a02a1b3515baf045b10429fcc340212989233bfb62bb1b",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/995\/conversions\/D0079-e-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=0a2bfd0950fa0fc7fef6ff3bd86d7bd7c9c4f950ffd10f8fa3968107be064d78",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 19,
-            "image": "https://picsum.photos/id/196/730/540",
-            "title": "Západ slnka nad horami",
-            "author": "Ján Hála",
-            "year": "1939"
+            "id": "996",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-f",
+                "file_name": "D0079-f.jp2",
+                "human_readable_size": "12.15 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/996\/D0079-f.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/996\/conversions\/D0079-f-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=39f8052ce9ae42fa0c065d25b6567f69c1a1d4b189eb7bbc45694246735e3d6e",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/996\/conversions\/D0079-f-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=030fb3e2251e8f4b1b524c416ed82cf11217ba99b0d6c85635f5d0d08d3e3308",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 20,
-            "image": "https://picsum.photos/id/201/590/760",
-            "title": "Mestský trh",
-            "author": "Ernest Zmeták",
-            "year": "1954"
+            "id": "997",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-g",
+                "file_name": "D0079-g.jp2",
+                "human_readable_size": "14.11 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/997\/D0079-g.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/997\/conversions\/D0079-g-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=b56bbb8fe7131576757f48586dfa1a29a0d2ac3398f618c695b126c19f667511",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/997\/conversions\/D0079-g-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=36f925420f7b09d858e1a238ed1567a4018069bf9f9fa93ed0ef9f4707fad664",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 21,
-            "image": "https://picsum.photos/id/212/770/520",
-            "title": "Lesná cesta",
-            "author": "Vladimír Kompánek",
-            "year": "1971"
+            "id": "998",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-h",
+                "file_name": "D0079-h.jp2",
+                "human_readable_size": "12.65 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/998\/D0079-h.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/998\/conversions\/D0079-h-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=5c57c50908352d4f8adacbfde9f341bc910bbd009ffcf383f986a88958f5532b",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/998\/conversions\/D0079-h-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=b2065edb9aed2109f938aeadcfd8205b18990a6687b84ca971a8aa0ef871ad4c",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 22,
-            "image": "https://picsum.photos/id/225/610/790",
-            "title": "Materstvo",
-            "author": "Rudolf Pribiš",
-            "year": "1948"
+            "id": "999",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-i",
+                "file_name": "D0079-i.jp2",
+                "human_readable_size": "14.89 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/999\/D0079-i.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/999\/conversions\/D0079-i-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=ac3206c05243ea6d469070a0f792c3006fa2a53c10a714655df04af06e983f3c",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/999\/conversions\/D0079-i-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=561c2463e1b42d3b0060026919f4a6930b6c3c39b62d844b6956b387e60fdd7c",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         },
         {
-            "id": 23,
-            "image": "https://picsum.photos/id/236/680/510",
-            "title": "Búrka nad poliami",
-            "author": "Cyprián Majerník",
-            "year": "1940"
-        },
-        {
-            "id": 24,
-            "image": "https://picsum.photos/id/250/800/670",
-            "title": "Nočný Barcelona",
-            "author": "Ján Mudroch",
-            "year": "1963"
-        },
-        {
-            "id": 25,
-            "image": "https://picsum.photos/id/260/530/800",
-            "title": "Ovčí pastier",
-            "author": "Gustáv Mallý",
-            "year": "1918"
-        },
-        {
-            "id": 26,
-            "image": "https://picsum.photos/id/273/750/580",
-            "title": "Kvetnaté lúky",
-            "author": "Ľudovít Čordák",
-            "year": "1942"
-        },
-        {
-            "id": 27,
-            "image": "https://picsum.photos/id/287/620/500",
-            "title": "Zátiší s džbánom",
-            "author": "Koloman Sokol",
-            "year": "1927"
-        },
-        {
-            "id": 28,
-            "image": "https://picsum.photos/id/301/560/730",
-            "title": "Pohľad z okna",
-            "author": "Imrich Weiner-Kráľ",
-            "year": "1936"
-        },
-        {
-            "id": 29,
-            "image": "https://picsum.photos/id/314/800/550",
-            "title": "Priateľky",
-            "author": "Rudolf Pribiš",
-            "year": "1957"
-        },
-        {
-            "id": 30,
-            "image": "https://picsum.photos/id/326/670/790",
-            "title": "Sklená hora",
-            "author": "Vladimír Kompánek",
-            "year": "1974"
+            "id": "1000",
+            "type": "media",
+            "attributes": {
+                "name": "D0079-j",
+                "file_name": "D0079-j.jp2",
+                "human_readable_size": "14.84 MB",
+                "mime_type": "image\/jp2",
+                "url": "\/storage\/1000\/D0079-j.jp2",
+                "conversions": {
+                    "thumb": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1000\/conversions\/D0079-j-thumb.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=a78cb0d47b51f886f5b742fb5ea61bb6e259ae8277090fc9ba6eaa27f452aa04",
+                        "width": 800,
+                        "height": 533
+                    },
+                    "web": {
+                        "url": "https:\/\/s3.staging.metafori.com\/collection-toolbox-assets\/1000\/conversions\/D0079-j-web.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=FKQZDAY641ZTHEOM7WKR%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T092547Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=3c7351ca7790cc3ece6c804596c6695fd0ae7b6cf0a5e1012f6d0840dfbdb490",
+                        "width": 2048,
+                        "height": 1365
+                    }
+                }
+            }
         }
     ]
 }

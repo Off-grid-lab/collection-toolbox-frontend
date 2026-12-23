@@ -1,25 +1,32 @@
 <template>
   <RouterLink
-    class="flex flex-col gap-1"
+    class="flex flex-col gap-1 mb-6"
     :to="to"
   >
     <img
-      :src="image"
+      v-if="thumbnail"
+      :src="thumbnail"
       :style="{
         aspectRatio,
       }"
       class="w-full object-cover"
-      :alt="title"
+      :alt="thumbnail"
     >
     <div>
       <h2 class="text-title-card mb-1">
         {{ title }}
       </h2>
-      <p class="text-label-sm text-text-secondary">
-        {{ author }}
+      <p
+        v-if="authors"
+        class="text-label-sm text-text-secondary"
+      >
+        {{ authors }}
       </p>
-      <p class="text-label-sm text-text-primary">
-        {{ year }}
+      <p
+        v-if="date"
+        class="text-sm text-text-tertiary"
+      >
+        {{ formatDatePeriod(date) }}
       </p>
     </div>
   </RouterLink>
@@ -28,27 +35,28 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink, type RouteLocationRaw } from 'vue-router';
+import { formatDatePeriod, type FuzzyDate } from '@metafori/shared';
 
 const {
-  image,
-  imageWidth = undefined,
-  imageHeight = undefined,
+  thumbnail = null,
+  thumbnailWidth = null,
+  thumbnailHeight = null,
   title,
-  author,
-  year,
+  authors = null,
+  date = null,
   to,
 } = defineProps<{
-  image: string,
-  imageWidth?: number,
-  imageHeight?: number,
+  thumbnail?: string,
+  thumbnailWidth?: number,
+  thumbnailHeight?: number,
   title: string
-  author: string,
-  year: string,
+  authors?: string,
+  date?: FuzzyDate,
   to: RouteLocationRaw,
 }>();
 
-const aspectRatio = computed(() => imageWidth && imageHeight
-  ? `${imageWidth} / ${imageHeight}`
+const aspectRatio = computed(() => thumbnailWidth && thumbnailHeight
+  ? `${thumbnailWidth} / ${thumbnailHeight}`
   : '4 / 3',
 );
 

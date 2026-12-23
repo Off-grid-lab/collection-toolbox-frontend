@@ -1,11 +1,15 @@
 <template>
   <div class="">
     <ExploreFilter
+      v-model="filter"
       :highlight="highlight"
+      :aggregations="aggregations"
+      @search="handleSearch"
+      @clear-search="handleClearSearch"
     />
 
     <div class="container pb-8">
-      <div class="flex items-center justify-between mb-8 min-h-[75px]">
+      <div class="flex items-center justify-between mb-4 min-h-[75px] md:mb-8">
         <h2 class="text-heading-2">
           {{ artworkCountReadable }}
         </h2>
@@ -45,13 +49,16 @@
         >
           <template #default="{ item }">
             <ArtworkCard
-              :image="item.image"
-              :image-width="item.imageWidth"
-              :image-height="item.imageHeight"
-              :title="item.title"
-              :author="item.author"
-              :year="item.year"
-              :to="{ name: 'ArtworkDetail', params: { id: item.id } }"
+              :thumbnail="item.attributes.thumbnail?.conversions?.thumb?.url"
+              :thumbnail-width="item.attributes.thumbnail?.conversions?.thumb?.width"
+              :thumbnail-height="item.attributes.thumbnail?.conversions?.thumb?.height"
+              :title="item.attributes.title"
+              :authors="formatAuthors(item.attributes.authors)"
+              :date="item.attributes.creation_date"
+              :to="{
+                name: 'ArtworkDetail',
+                params: { id: item.attributes.slug },
+              }"
             />
           </template>
         </MasonryWall>
@@ -60,7 +67,7 @@
             {{ t('explore.shownCount', { shown: items.length, total }) }}
           </div>
           <BaseButton
-            v-if="items.length < total"
+            v-if="showLoadMore"
             variant="secondary"
             :disabled="isLoadingMore"
             @click="loadMore"
@@ -75,6 +82,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { formatAuthors } from '../../../misc/artwork';
 import { MasonryWall } from '@yeger/vue-masonry-wall';
 import ExploreFilter from '../../misc/ExploreFilter';
 
@@ -85,33 +93,74 @@ import {
   ErrorState,
 } from '@metafori/components';
 
-import { type Artwork, type ArtworkListResponse } from '../../../types/artwork';
+import {
+  type Artwork,
+  type ArtworkListResponse,
+  type ArtworkListResponseMeta,
+  type ArtworkAggregations,
+  type ArtworkFilter,
+} from '../../../types/artwork';
 
 const {
   getList,
+  getAggregations,
   highlight = undefined,
 } = defineProps<{
-  getList: (orderBy: string, page: number) => Promise<ArtworkListResponse>
+  getList: (orderBy: string, page: number, filter: ArtworkFilter, query: string) => Promise<ArtworkListResponse>
+  getAggregations: (filter: ArtworkFilter) => Promise<ArtworkAggregations>
   highlight?: 'filter' | 'search' | undefined
 }>();
 
 const { t } = useI18n();
 
+// Search
+const query = ref('');
+
+// Filter
+const filter = ref<ArtworkFilter>({});
+const aggregations = ref<ArtworkAggregations>({});
+
+let aggregationsRequestId = 0;
+
+const loadAggregations = async () => {
+  const currentRequestId = ++aggregationsRequestId;
+  try {
+    const result = await getAggregations(filter.value);
+    if (currentRequestId === aggregationsRequestId) {
+      aggregations.value = result;
+    }
+  } catch {
+    // Keep the previous options; the list itself reports load errors
+  }
+};
+
 // Items
-const orderBy = ref('age');
+const orderBy = ref('id');
 
 const orderbyOptions = computed(() => [
-  { label: t('explore.orderByOptions.newest'), value: 'age' },
-  { label: t('explore.orderByOptions.oldest'), value: '-age' },
+  { label: t('explore.orderByOptions.newest'), value: '-creation_date' },
+  { label: t('explore.orderByOptions.oldest'), value: 'creation_date' },
   { label: t('explore.orderByOptions.id'), value: 'id' },
+  { label: t('explore.orderByOptions.title'), value: 'title' },
+  { label: t('explore.orderByOptions.titleDescending'), value: '-title' },
 ]);
 
 const items = ref<Artwork[]>([]);
-const total = ref(0);
-const page = ref(1);
-const error = ref(false);
-const artworkCountReadable = computed(() => t('artwork.count', { count: total.value }, total.value));
+const meta = ref<ArtworkListResponseMeta | null>(null);
 
+const total = computed(() => meta.value?.total ?? 0);
+const currentPage = computed(() => meta.value?.current_page ?? 1);
+const error = ref(false);
+const artworkCountReadable = computed(() => {
+  if (!total.value) {
+    return '';
+  }
+  return t('artwork.count', { count: total.value }, total.value);
+});
+
+const showLoadMore = computed(
+  () => meta.value?.current_page !== meta.value?.last_page,
+);
 const isLoadingItems = ref(false);
 const isLoadingMore = ref(false);
 
@@ -119,18 +168,17 @@ let requestId = 0;
 
 const loadItems = async () => {
   const currentRequestId = ++requestId;
-  page.value = 1;
   error.value = false;
   isLoadingItems.value = true;
   // A new first page supersedes any in-flight load more request
   isLoadingMore.value = false;
   try {
-    const result = await getList(orderBy.value, 1);
+    const result = await getList(orderBy.value, 1, filter.value, query.value);
     if (currentRequestId !== requestId) {
       return;
     }
     items.value = result.data;
-    total.value = result.meta.total;
+    meta.value = result.meta;
   } catch {
     if (currentRequestId !== requestId) {
       return;
@@ -148,15 +196,15 @@ const loadMore = async () => {
     return;
   }
   const currentRequestId = ++requestId;
-  const nextPage = page.value + 1;
+  const nextPage = currentPage.value + 1;
   isLoadingMore.value = true;
   try {
-    const result = await getList(orderBy.value, nextPage);
+    const result = await getList(orderBy.value, nextPage, filter.value, query.value);
     if (currentRequestId !== requestId) {
       return;
     }
-    page.value = nextPage;
     items.value = [...items.value, ...result.data];
+    meta.value = result.meta;
   } catch {
     if (currentRequestId !== requestId) {
       return;
@@ -169,6 +217,27 @@ const loadMore = async () => {
   }
 };
 
+const handleSearch = (value: string) => {
+  if (value === query.value) {
+    return;
+  }
+  query.value = value;
+  loadItems();
+};
+
+const handleClearSearch = () => {
+  if (!query.value) {
+    return;
+  }
+  query.value = '';
+  loadItems();
+};
+
 watch(orderBy, loadItems);
+watch(filter, () => {
+  loadItems();
+  loadAggregations();
+});
 loadItems();
+loadAggregations();
 </script>

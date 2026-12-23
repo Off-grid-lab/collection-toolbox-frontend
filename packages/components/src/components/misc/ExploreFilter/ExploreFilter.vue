@@ -1,6 +1,6 @@
 <template>
   <div
-    class="mb-16"
+    class="mb-8 md:mb-16"
   >
     <div
       class="py-6 mb-8 border-b-2 border-border-default"
@@ -10,13 +10,28 @@
     >
       <div class="container">
         <ExploreSearchInput
-          v-model="query"
           class="mb-10"
           :class="{
             'text-primary-500': highlight === 'search',
           }"
+          @search="emit('search', $event)"
+          @clear-search="emit('clearSearch')"
         />
-        <div>
+        <BaseButton
+          variant="secondary"
+          class="md:hidden"
+          block
+          :aria-expanded="filtersOpen"
+          aria-controls="explore-filter-groups"
+          @click="filtersOpen = !filtersOpen"
+        >
+          {{ t('exploreFilter.toggle') }}
+        </BaseButton>
+        <div
+          id="explore-filter-groups"
+          class="md:block"
+          :class="{ hidden: !filtersOpen, 'mt-4 md:mt-0': filtersOpen }"
+        >
           <h2 class="mb-2 text-label text-text-tertiary">
             {{ t('exploreFilter.filterResults') }}
           </h2>
@@ -24,28 +39,34 @@
             <InputMultiselect
               v-for="filterGroup in filterGroups"
               :key="filterGroup.key"
-              v-model="filterGroup.model.value"
+              :model-value="filter[filterGroup.key] ?? []"
               :options="filterGroup.options"
               :label="t(filterGroup.labelKey)"
-              class="flex-1 md:min-w-[400px]"
+              class="flex-1 md:min-w-[200px]"
+              @update:model-value="setGroupValues(filterGroup.key, $event)"
             />
           </div>
         </div>
       </div>
     </div>
-    <div class="container flex justify-between">
-      <div class="flex items-center gap-3">
+    <div
+      v-if="appliedFilters.length"
+      class="container flex flex-col justify-between gap-3 md:flex-row"
+    >
+      <div
+        class="flex flex-col gap-3 md:flex-row md:items-center"
+      >
         <h3 class="label text-text-tertiary">
           {{ t('exploreFilter.appliedFilters') }}
         </h3>
 
         <div class="flex flex-wrap gap-2">
           <AppliedFilterChip
-            v-for="filter in appliedFilters"
-            :key="`${filter.filterKey}-${filter.value}`"
-            :label="filter.filterLabel"
-            :value="filter.valueLabel"
-            @clear="filter.clear()"
+            v-for="applied in appliedFilters"
+            :key="`${applied.filterKey}-${applied.value}`"
+            :label="applied.filterLabel"
+            :value="applied.valueLabel"
+            @clear="applied.clear()"
           />
         </div>
       </div>
@@ -71,95 +92,58 @@ import {
   AppliedFilterChip,
 } from '@metafori/components';
 import ExploreSearchInput from './ExploreSearchInput.vue';
+import type { ArtworkAggregations, ArtworkFilter } from '../../../types/artwork';
 
 const {
   highlight = undefined,
+  aggregations = {},
 } = defineProps<{
   highlight?: 'filter' | 'search' | undefined
+  aggregations?: ArtworkAggregations
 }>();
+
+const filter = defineModel<ArtworkFilter>({ default: () => ({}) });
 
 const { t } = useI18n();
 
-const query = ref('');
+const emit = defineEmits<{
+  search: [query: string]
+  clearSearch: []
+}>();
 
-// TODO: replace with filter options provided by the API.
-const filterGroups = [
-  {
-    key: 'author',
-    labelKey: 'exploreFilter.groups.author',
-    model: ref<string[]>([]),
-    options: [
-      { value: 'PICASSO', label: 'Pablo Picasso' },
-      { value: 'MATISSE', label: 'Henri Matisse' },
-      { value: 'CHAGALL', label: 'Marc Chagall' },
-      { value: 'KOLLWITZ', label: 'Käthe Kollwitz' },
-      { value: 'FILLA', label: 'Emil Filla' },
-    ],
-  },
-  {
-    key: 'artType',
-    labelKey: 'exploreFilter.groups.artType',
-    model: ref<string[]>([]),
-    options: [
-      { value: 'PAINTING', label: 'Maľba' },
-      { value: 'DRAWING', label: 'Kresba' },
-      { value: 'GRAPHICS', label: 'Grafika' },
-      { value: 'SCULPTURE', label: 'Socha' },
-      { value: 'PHOTOGRAPHY', label: 'Fotografia' },
-    ],
-  },
-  {
-    key: 'technique',
-    labelKey: 'exploreFilter.groups.technique',
-    model: ref<string[]>([]),
-    options: [
-      { value: 'OIL', label: 'Olej' },
-      { value: 'LITHOGRAPH', label: 'Litografia' },
-      { value: 'ETCHING', label: 'Lept' },
-      { value: 'WOODCUT', label: 'Drevorez' },
-      { value: 'WATERCOLOR', label: 'Akvarel' },
-    ],
-  },
-  {
-    key: 'material',
-    labelKey: 'exploreFilter.groups.material',
-    model: ref<string[]>([]),
-    options: [
-      { value: 'CANVAS', label: 'Plátno' },
-      { value: 'PAPER', label: 'Papier' },
-      { value: 'WOOD', label: 'Drevo' },
-      { value: 'BRONZE', label: 'Bronz' },
-    ],
-  },
-  {
-    key: 'year',
-    labelKey: 'exploreFilter.groups.year',
-    model: ref<string[]>([]),
-    options: [
-      { value: '1930S', label: '1930 – 1939' },
-      { value: '1940S', label: '1940 – 1949' },
-      { value: '1950S', label: '1950 – 1959' },
-      { value: '1960S', label: '1960 – 1969' },
-    ],
-  },
+// Filter groups are collapsed behind a toggle on mobile, always visible from `md` up
+const filtersOpen = ref(false);
+
+// Keys match the aggregation fields returned by the API
+const FILTER_GROUPS = [
+  { key: 'author.label', labelKey: 'exploreFilter.groups.author' },
+  { key: 'work_types', labelKey: 'exploreFilter.groups.artType' },
+  { key: 'techniques', labelKey: 'exploreFilter.groups.technique' },
+  { key: 'mediums', labelKey: 'exploreFilter.groups.material' },
 ];
 
-const appliedFilters = computed(() => filterGroups.flatMap((group) => group.options
-  .filter((option) => group.model.value.includes(option.value))
-  .map((option) => ({
+const filterGroups = computed(() => FILTER_GROUPS.map((group) => ({
+  ...group,
+  options: (aggregations[group.key] ?? []).map(({ value, label }) => ({ value, label })),
+})));
+
+// Always replace the object, so watchers in the parent fire without `deep`
+const setGroupValues = (key: string, values: string[]) => {
+  filter.value = { ...filter.value, [key]: values };
+};
+
+// Built from the selected values, since a selected option can drop out of narrowed aggregations
+const appliedFilters = computed(() => filterGroups.value.flatMap((group) => (filter.value[group.key] ?? [])
+  .map((value) => ({
     filterKey: group.key,
-    value: option.value,
+    value,
     filterLabel: t(group.labelKey),
-    valueLabel: option.label,
-    clear: () => {
-      group.model.value = group.model.value.filter((v) => v !== option.value);
-    },
+    valueLabel: group.options.find((option) => option.value === value)?.label ?? value,
+    clear: () => setGroupValues(group.key, (filter.value[group.key] ?? []).filter((v) => v !== value)),
   }))));
 
 function clearAllFilters() {
-  filterGroups.forEach((group) => {
-    group.model.value = [];
-  });
+  filter.value = {};
 }
 
 </script>

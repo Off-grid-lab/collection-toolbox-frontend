@@ -12,16 +12,29 @@ vi.mock('vue-i18n', () => ({
 }));
 
 const collection: ArtworkCollection = {
-  id: 1,
-  name: 'Collection',
-  about: 'About the collection',
-  thumbnail: 'https://example.com/1.jpg',
-  date: '2024-03-01',
-  artwork_count: 42,
+  id: '1',
+  type: 'collections',
+  attributes: {
+    title: 'Collection',
+    description: 'About the collection',
+    summary: 'Summary',
+    author: null,
+    published_at: '2024-03-01T12:00:00.000000Z',
+    is_featured: false,
+    artworks_count: 42,
+    images: [{
+      name: 'image',
+      file_name: '1.jpg',
+      human_readable_size: '1 MB',
+      mime_type: 'image/jpeg',
+      url: 'https://example.com/1.jpg',
+      conversions: { thumb: { url: 'https://example.com/1.jpg', width: 900, height: 600 } },
+    }],
+  },
 };
 
 const mountCard = (props: Record<string, unknown> = {}) => mount(ArtworkCollectionCard, {
-  props: { collection, ...props },
+  props: { collection: collection.attributes, ...props },
 });
 
 describe('ArtworkCollectionCard', () => {
@@ -33,13 +46,13 @@ describe('ArtworkCollectionCard', () => {
 
   it('renders the thumbnail with the collection name as alt', () => {
     const img = mountCard().get('img');
-    expect(img.attributes('src')).toBe(collection.thumbnail);
+    expect(img.attributes('src')).toBe('https://example.com/1.jpg');
     expect(img.attributes('alt')).toBe('Collection');
   });
 
   it('passes the collection to the meta list', () => {
     const meta = mountCard().findComponent({ name: 'ArtworkCollectionMeta' });
-    expect(meta.props('collection')).toEqual(collection);
+    expect(meta.props('attributes')).toEqual(collection.attributes);
   });
 
   it('uses the vertical layout by default', () => {

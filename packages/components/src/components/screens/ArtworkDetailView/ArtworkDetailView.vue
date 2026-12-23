@@ -31,10 +31,10 @@
 
         <div class="flex flex-col gap-3">
           <p class="text-heading-4">
-            {{ detail.author }}
+            {{ authorsReadable }}
           </p>
           <h1 class="text-heading-1">
-            {{ detail.title }}
+            {{ detail.attributes.title }}
           </h1>
         </div>
 
@@ -54,18 +54,20 @@
         </DetailSection>
       </div>
     </div>
-    <div class="container py-16">
+    <div
+      v-if="collections.length"
+      class="container py-16"
+    >
       <h2 class="text-heading-2 mb-4">
-        {{ t('artworkDetail.partOfCollections', { count: detail.collections.length }, detail.collections.length) }}
+        {{ t('artworkDetail.partOfCollections', { count: collections.length }, collections.length) }}
       </h2>
       <div
-        v-if="detail.collections"
         class="flex flex-col gap-4"
       >
         <ArtworkCollectionCard
-          v-for="collection in detail.collections"
+          v-for="collection in collections"
           :key="collection.id"
-          :collection="collection"
+          :collection="collection.attributes"
           layout="horizontal"
           @open="$router.push({
             name: 'CollectionDetail',
@@ -80,13 +82,21 @@
 <script lang="ts" setup>
 import { ref, watch, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { formatAuthors } from '../../../misc/artwork';
+import { formatDatePeriod } from '@metafori/shared';
 import BreadcrumbList from '../../navigation/BreadcrumbList';
 import DetailSection from '../../detail/DetailSection';
-import MetadataTable from '../../detail/MetadataTable';
+import MetadataTable, { type MetadataRecord } from '../../detail/MetadataTable';
 import ArtworkCollectionCard from '../../cards/ArtworkCollectionCard';
 import ErrorState from '../../molecules/ErrorState';
 import BaseButton from '../../atoms/BaseButton';
-import { type ArtworkDetail } from '../../../types/artwork';
+import {
+  type ArtworkDetail,
+  type ArtworkDetailCollection,
+  type ArtworkDetailResponse,
+  type ArtworkMeasurement,
+  type ResourceKey,
+} from '../../../types/artwork';
 
 const {
   id,
@@ -94,7 +104,7 @@ const {
   license = undefined,
 } = defineProps<{
   id: string
-  getById: (id: string) => Promise<ArtworkDetail>
+  getById: (id: string) => Promise<ArtworkDetailResponse>
   license?: string
 }>();
 
@@ -103,6 +113,7 @@ const { t } = useI18n();
 const isLoading = ref(false);
 const error = ref(false);
 const detail = ref<ArtworkDetail | null>(null);
+const linked = ref<ArtworkDetailResponse['included']>([]);
 
 let requestId = 0;
 
@@ -115,7 +126,8 @@ const loadDetail = async () => {
     if (currentRequestId !== requestId) {
       return;
     }
-    detail.value = result;
+    detail.value = result.data;
+    linked.value = result.included;
   } catch {
     if (currentRequestId !== requestId) {
       return;
@@ -128,45 +140,85 @@ const loadDetail = async () => {
   }
 };
 
-const metadataItems = computed(() => {
+const formatMeasurements = (measurements: ArtworkMeasurement[]) => measurements
+  .map((m) => `${m.type.label}: ${m.value} ${m.unit.label}`)
+  .join(', ');
+
+const metadataItems = computed<MetadataRecord[]>(() => {
   if (!detail.value) {
     return [];
   }
+  const {
+    creation_date: creationDate,
+    dating,
+    measurements,
+    mediums,
+    techniques,
+    work_types: workTypes,
+    acquisition_method: acquisitionMethod,
+    acquisition_date: acquisitionDate,
+  } = detail.value.attributes;
   return [
     {
+      label: t('artworkDetail.metadata.creationDate'),
+      value: formatDatePeriod(creationDate),
+    },
+    {
+      label: t('artworkDetail.metadata.acquisitionDate'),
+      value: formatDatePeriod(acquisitionDate),
+    },
+    {
       label: t('artworkDetail.metadata.dating'),
-      value: detail.value.dating,
+      value: dating ?? '',
     },
     {
-      label: t('artworkDetail.metadata.dimensions'),
-      value: `${detail.value.dimensions.width} x ${detail.value.dimensions.height}`,
+      label: t('artworkDetail.metadata.measurements'),
+      value: formatMeasurements(measurements),
     },
     {
-      label: t('artworkDetail.metadata.material'),
-      value: detail.value.material,
+      label: t('artworkDetail.metadata.workTypes'),
+      groups: workTypes,
     },
     {
-      label: t('artworkDetail.metadata.technique'),
-      value: detail.value.technique,
+      label: t('artworkDetail.metadata.mediums'),
+      groups: mediums,
+    },
+    {
+      label: t('artworkDetail.metadata.techniques'),
+      groups: techniques,
     },
     {
       label: t('artworkDetail.metadata.acquisitionMethod'),
-      value: detail.value.acquisition.method,
-    },
-    {
-      label: t('artworkDetail.metadata.acquisitionYear'),
-      value: detail.value.acquisition.year,
+      value: acquisitionMethod?.label,
     },
     {
       label: t('artworkDetail.metadata.locationOrigin'),
-      value: detail.value.location_origin,
+      value: '-',
     },
     {
       label: t('artworkDetail.metadata.inventoryNumber'),
-      value: detail.value.inventory_number,
+      value: '-',
     },
+
   ];
 });
 
 watch(() => id, loadDetail, { immediate: true });
+
+// Collections and authors
+const getRelatedResource = (resource: ResourceKey) => {
+  const { id, type } = resource;
+  const match = linked.value.find((r) => r.id === id && r.type === type);
+  return match;
+};
+
+const collections = computed(() => {
+  const keys = detail.value?.relationships.collections.data ?? [];
+  return keys.flatMap((rk): ArtworkDetailCollection[] => {
+    const collection = getRelatedResource(rk);
+    return collection?.type === 'collections' ? [collection] : [];
+  });
+});
+
+const authorsReadable = computed(() => formatAuthors(detail.value?.attributes.authors));
 </script>

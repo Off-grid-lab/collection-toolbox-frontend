@@ -25,26 +25,50 @@ const router = createRouter({
 });
 
 const collection: ArtworkCollectionDetail = {
-  id: 10,
-  name: '20th Century Art',
-  about: 'A collection of 20th century artworks.',
-  summary: 'Selected works of the 20th century.',
-  thumbnail: 'https://example.com/1.jpg',
-  date: '2020',
-  artwork_count: 42,
+  id: '10',
+  type: 'collections',
+  attributes: {
+    title: '20th Century Art',
+    description: 'A collection of 20th century artworks.',
+    summary: 'Selected works of the 20th century.',
+    author: null,
+    datespan: null,
+    published_at: '2020-01-01T12:00:00.000000Z',
+    is_featured: false,
+    artworks_count: 42,
+  },
 };
 
 const makeArtwork = (id: number): Artwork => ({
-  id,
-  image: 'https://example.com/image.jpg',
-  title: `Artwork ${id}`,
-  author: 'Pablo Picasso',
-  year: '1937',
+  id: String(id),
+  type: 'artworks',
+  attributes: {
+    slug: `artwork-${id}`,
+    title: `Artwork ${id}`,
+    creation_date: { is_range: false, start: { date: '1937-01-01', precision: 'year' }, end: null },
+    authors: [{ label: 'Pablo Picasso', person: null }],
+    thumbnail: {
+      name: 'image',
+      file_name: 'image.jpg',
+      human_readable_size: '1 MB',
+      mime_type: 'image/jpeg',
+      url: 'https://example.com/image.jpg',
+      conversions: { thumb: { url: 'https://example.com/image-thumb.jpg', width: 900, height: 600 } },
+    },
+  },
 });
 
 const listResponse = (data: Artwork[], total: number): ArtworkListResponse => ({
   data,
-  meta: { total },
+  meta: {
+    current_page: 1,
+    from: data.length ? 1 : null,
+    last_page: 1,
+    path: '',
+    per_page: data.length,
+    to: data.length || null,
+    total,
+  },
 });
 
 const mountView = ({
@@ -87,13 +111,10 @@ describe('ArtworkCollectionDetailView', () => {
     ]);
   });
 
-  it('renders the thumbnail and passes the collection to the meta list', async () => {
+  it('passes the collection to the meta list', async () => {
     const { wrapper } = mountView();
     await flushPromises();
-    const img = wrapper.get('img');
-    expect(img.attributes('src')).toBe(collection.thumbnail);
-    expect(img.attributes('alt')).toBe('20th Century Art');
-    expect(wrapper.findComponent({ name: 'ArtworkCollectionMeta' }).props('collection')).toEqual(collection);
+    expect(wrapper.findComponent({ name: 'ArtworkCollectionMeta' }).props('attributes')).toEqual(collection.attributes);
   });
 
   it('renders one ArtworkCard per returned artwork', async () => {

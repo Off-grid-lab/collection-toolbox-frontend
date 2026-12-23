@@ -1,10 +1,10 @@
 <template>
   <div class="grid grid-cols-8 grid-rows-4 gap-2">
     <img
-      v-for="(image, i) in images.slice(0, 8)"
+      v-for="(image, i) in images"
       :key="i"
-      :src="image"
-      :alt="t('collectionThumbnailGrid.imageAlt', { title, index: i + 1 })"
+      :src="image?.conversions?.thumb?.url"
+      :alt="image.name"
       class="w-full h-full min-h-0 object-cover rounded-lg"
       :class="{
         'col-span-4 row-span-4': i === 0,
@@ -16,15 +16,12 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n } from 'vue-i18n';
+import type { ArtworkCollectionImage } from '../../../types/artwork';
 
 const {
   images,
-  title,
 } = defineProps<{
-  images: string[]
-  title: string
+  images: ArtworkCollectionImage[]
 }>();
 
-const { t } = useI18n();
 </script>

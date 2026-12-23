@@ -1,8 +1,13 @@
 export { focusClasses, focusBeforeClasses, disabledClasses } from './misc/reusableCss';
+export { formatAuthors } from './misc/artwork';
 
 // Types
 export type {
-  Artwork, ArtworkCollection, ArtworkCollectionDetail, ArtworkCollectionListResponse, ArtworkDetail, ArtworkListResponse,
+  Artwork, ArtworkCollection, ArtworkCollectionDetail, ArtworkCollectionDetailResponse, ArtworkCollectionListResponse, ArtworkCollectionPreview,
+  ArtworkCollectionAttributes,
+  ArtworkCollectionImage, ArtworkDatespan, ArtworkDetail, ArtworkListResponse, ArtworkListResponseMeta,
+  ArtworkAggregationOption, ArtworkAggregations, ArtworkFilter,
+  ArtworkAuthor, ArtworkDetailCollection, ArtworkDetailResponse, ArtworkMedia, ArtworkMediaConversion, ListResponseLinks, ResourceKey,
 } from './types/artwork';
 
 // Atoms
@@ -72,7 +77,7 @@ export { default as ArtworkCollectionCard } from './components/cards/ArtworkColl
 export { default as BreadcrumbList, type BreadcrumbItem } from './components/navigation/BreadcrumbList';
 
 // Detail
-export { default as MetadataTable, type MetadataRecord } from './components/detail/MetadataTable';
+export { default as MetadataTable, type MetadataGroup, type MetadataGroupItem, type MetadataRecord } from './components/detail/MetadataTable';
 export { default as DetailSection } from './components/detail/DetailSection';
 
 // Views

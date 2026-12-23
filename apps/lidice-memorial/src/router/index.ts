@@ -4,6 +4,7 @@ import i18n from '@/i18n';
 import {
   getById,
   getList,
+  getAggregations,
   getCollections,
   getCollectionById,
   getCollectionArtworks,
@@ -24,6 +25,7 @@ export const routes = [
     path: '/',
     props: () => ({
       getList,
+      getAggregations,
       highlight: 'search',
     }),
     component: ExploreView,

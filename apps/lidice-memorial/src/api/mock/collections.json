@@ -1,91 +1,138 @@
 {
-    "highlighted": [
+    "data": [
         {
-            "id": 1,
-            "name": "Názov kolekcie",
-            "about": "Preskúmajte 16 majstrovských diel zo slovenských výtvarných zbierok. Sledujte detaily, výrazy a príbehy postáv — a objavujte diela v nových súvislostiach.",
-            "thumbnail": "https://picsum.photos/id/1041/800/533",
-            "thumbnails": [
-                "https://picsum.photos/id/10/400/400",
-                "https://picsum.photos/id/11/400/400",
-                "https://picsum.photos/id/12/400/400",
-                "https://picsum.photos/id/13/400/400",
-                "https://picsum.photos/id/14/400/400",
-                "https://picsum.photos/id/15/400/400",
-                "https://picsum.photos/id/16/400/400",
-                "https://picsum.photos/id/17/400/400"
-            ],
-            "date": "2024-03-01",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Stredoveké umenie",
-            "datespan": "1918-1945",
-            "artwork_count": 1267
+            "id": "4",
+            "type": "collections",
+            "attributes": {
+                "title": "Grafika a kresba",
+                "description": "Uk\u00e1zkov\u00fd popis kolekce.",
+                "summary": "Kr\u00e1tk\u00e9 shrnut\u00ed kolekce.",
+                "author": "Kur\u00e1torsk\u00fd t\u00fdm",
+                "published_at": "2026-11-30T00:25:25.000000Z",
+                "is_featured": false,
+                "artworks_count": 5,
+                "images": [
+                    {
+                        "name": "Image",
+                        "file_name": "Image.jpg",
+                        "human_readable_size": "20.94 MB",
+                        "mime_type": "image/jpg",
+                        "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                        "conversions": {
+                            "thumb": {
+                                "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                                "width": 900,
+                                "height": 600
+                            }
+                        }
+                    },
+                    {
+                        "name": "Image",
+                        "file_name": "Image.jpg",
+                        "human_readable_size": "20.94 MB",
+                        "mime_type": "image/jpg",
+                        "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                        "conversions": {
+                            "thumb": {
+                                "url": "https://fastly.picsum.photos/id/829/900/600.jpg?hmac=ThOYaGq03f5KmQrV55Kd8dwbveVIyPHHzG-6aFagFe0",
+                                "width": 900,
+                                "height": 600
+                            }
+                        }
+                    }
+                ]
+            }
         },
         {
-            "id": 2,
-            "name": "Krajina v premenách času",
-            "about": "Výber krajinomalieb od romantizmu po modernu. Sledujte, ako sa pohľad umelcov na prírodu, svetlo a priestor menil naprieč generáciami.",
-            "thumbnail": "https://picsum.photos/id/28/800/533",
-            "thumbnails": [
-                "https://picsum.photos/id/20/400/400",
-                "https://picsum.photos/id/21/400/400",
-                "https://picsum.photos/id/22/400/400",
-                "https://picsum.photos/id/23/400/400",
-                "https://picsum.photos/id/24/400/400",
-                "https://picsum.photos/id/25/400/400",
-                "https://picsum.photos/id/26/400/400",
-                "https://picsum.photos/id/27/400/400"
-            ],
-            "date": "2024-05-15",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Maliarstvo",
-            "datespan": "1918-1945",
-            "artwork_count": 342
-        }  
-    ],
-    "rest": [
-        {
-            "id": 1,
-            "name": "Názov kolekcie",
-            "about": "Preskúmajte 16 majstrovských diel zo slovenských výtvarných zbierok. Sledujte detaily, výrazy a príbehy postáv — a objavujte diela v nových súvislostiach.",
-            "thumbnail": "https://picsum.photos/id/91/800/533",
-            "date": "2024-03-01",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Stredoveké umenie",
-            "datespan": "1918-1945",
-            "artwork_count": 1267
+            "id": "5",
+            "type": "collections",
+            "attributes": {
+                "title": "Socha\u0159sk\u00e9 studie",
+                "description": "Uk\u00e1zkov\u00fd popis kolekce.",
+                "summary": "Kr\u00e1tk\u00e9 shrnut\u00ed kolekce.",
+                "author": "Kur\u00e1torsk\u00fd t\u00fdm",
+                "published_at": "2026-11-25T00:25:25.000000Z",
+                "is_featured": false,
+                "artworks_count": 5,
+                "images": []
+            }
         },
         {
-            "id": 2,
-            "name": "Krajina v premenách času",
-            "about": "Výber krajinomalieb od romantizmu po modernu. Sledujte, ako sa pohľad umelcov na prírodu, svetlo a priestor menil naprieč generáciami.",
-            "thumbnail": "https://picsum.photos/id/28/800/533",
-            "date": "2024-05-15",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Maliarstvo",
-            "datespan": "1918-1945",
-            "artwork_count": 342
+            "id": "6",
+            "type": "collections",
+            "attributes": {
+                "title": "Pov\u00e1le\u010dn\u00e1 abstrakce",
+                "description": "Uk\u00e1zkov\u00fd popis kolekce.",
+                "summary": "Kr\u00e1tk\u00e9 shrnut\u00ed kolekce.",
+                "author": "Kur\u00e1torsk\u00fd t\u00fdm",
+                "published_at": "2026-11-18T00:25:25.000000Z",
+                "is_featured": false,
+                "artworks_count": 5,
+                "images": []
+            }
         },
         {
-            "id": 3,
-            "name": "Portréty a podobizne",
-            "about": "Tváre, ktoré prežili stáročia. Kolekcia portrétov šľachty, mešťanov i anonymných postáv odhaľuje módu, spoločenské postavenie a osobné príbehy.",
-            "thumbnail": "https://picsum.photos/id/64/800/533",
-            "date": "2024-09-10",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Maliarstvo",
-            "datespan": "1918-1945",
-            "artwork_count": 518
+            "id": "7",
+            "type": "collections",
+            "attributes": {
+                "title": "Z\u00e1ti\u0161\u00ed a interi\u00e9ry",
+                "description": "Uk\u00e1zkov\u00fd popis kolekce.",
+                "summary": "Kr\u00e1tk\u00e9 shrnut\u00ed kolekce.",
+                "author": "Kur\u00e1torsk\u00fd t\u00fdm",
+                "published_at": "2026-11-12T00:25:25.000000Z",
+                "is_featured": false,
+                "artworks_count": 5,
+                "images": []
+            }
         },
         {
-            "id": 4,
-            "name": "Grafika 20. storočia",
-            "about": "Linoryty, lepty a litografie domácich autorov. Objavte techniky, experimenty a témy, ktoré formovali slovenskú grafickú tvorbu minulého storočia.",
-            "thumbnail": "https://picsum.photos/id/103/800/533",
-            "date": "2025-01-20",
-            "author": "Mgr. Jana Obrázková",
-            "category": "Grafika",
-            "artwork_count": 89
+            "id": "8",
+            "type": "collections",
+            "attributes": {
+                "title": "Sou\u010dasn\u00e9 tendence",
+                "description": "Uk\u00e1zkov\u00fd popis kolekce.",
+                "summary": "Kr\u00e1tk\u00e9 shrnut\u00ed kolekce.",
+                "author": "Kur\u00e1torsk\u00fd t\u00fdm",
+                "published_at": "2026-11-02T00:25:25.000000Z",
+                "is_featured": false,
+                "artworks_count": 5,
+                "images": []
+            }
         }
-    ]
+    ],
+    "links": {
+        "first": "https:\/\/art.staging.metafori.com\/api\/collections?page=1",
+        "last": "https:\/\/art.staging.metafori.com\/api\/collections?page=1",
+        "prev": null,
+        "next": null
+    },
+    "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 1,
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "page": null,
+                "active": false
+            },
+            {
+                "url": "https:\/\/art.staging.metafori.com\/api\/collections?page=1",
+                "label": "1",
+                "page": 1,
+                "active": true
+            },
+            {
+                "url": null,
+                "label": "Next &raquo;",
+                "page": null,
+                "active": false
+            }
+        ],
+        "path": "https:\/\/art.staging.metafori.com\/api\/collections",
+        "per_page": 15,
+        "to": 5,
+        "total": 5
+    }
 }
