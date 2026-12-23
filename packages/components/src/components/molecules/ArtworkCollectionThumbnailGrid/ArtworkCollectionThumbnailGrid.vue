@@ -3,7 +3,7 @@
     <img
       v-for="(image, i) in images"
       :key="i"
-      :src="image.url"
+      :src="image?.conversions?.thumb?.url"
       :alt="image.name"
       class="w-full h-full min-h-0 object-cover rounded-lg"
       :class="{
